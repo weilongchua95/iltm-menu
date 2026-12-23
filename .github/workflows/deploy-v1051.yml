@@ -1,0 +1,30 @@
+name: Deploy ILTM menu v1.0.51
+on:
+  push:
+    branches: [publish-v1051]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip web build
+        run: |
+          mkdir -p site
+          unzip -o iltm-menu-web-v1.0.51.zip -d site
+          ls -la site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
