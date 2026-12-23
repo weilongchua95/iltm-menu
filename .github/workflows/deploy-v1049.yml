@@ -1,0 +1,23 @@
+name: Deploy v1.0.49 web
+on:
+  push:
+    branches: [publish-v1049]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip web build
+        run: |
+          mkdir -p site
+          unzip -q iltm-menu-web-v1.0.49.zip -d site
+          ls -la site | head -30
+          test -f site/index.html
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true
