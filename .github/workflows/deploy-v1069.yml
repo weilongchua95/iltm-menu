@@ -1,0 +1,24 @@
+name: Deploy ILTM Menu v1.0.69
+on:
+  push:
+    branches: [publish-v1069]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack web bundle
+        run: |
+          mkdir -p dist
+          unzip -q iltm-menu-web-v1.0.69.zip -d dist
+          ls -la dist
+          test -f dist/index.html
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: 'Deploy ILTM Menu v1.0.69'
