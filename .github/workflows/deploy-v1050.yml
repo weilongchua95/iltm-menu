@@ -1,0 +1,24 @@
+name: deploy-v1050
+on:
+  push:
+    branches: [publish-v1050]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip web build
+        run: |
+          mkdir -p site
+          unzip -o iltm-menu-web-v1.0.50.zip -d site
+          touch site/.nojekyll
+          ls -la site
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
