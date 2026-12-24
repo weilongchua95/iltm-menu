@@ -1,0 +1,39 @@
+name: Publish v1.0.93
+on:
+  push:
+    branches: [publish-v1093]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify APK
+        run: |
+          test "$(sha256sum iltm-menu-v1.0.93.apk | cut -d' ' -f1)" = "437b516de92b9d14ac606c4e99f26449a27112479ddee50c83d68269ad8c0952"
+          cmp iltm-menu-v1.0.93.apk iltm-menu.apk
+      - name: Deploy web to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/site
+          unzip -q iltm-menu-web-v1.0.93.zip -d /tmp/site
+          test -f /tmp/site/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add /tmp/gh-pages origin/gh-pages
+          rsync -a --delete --exclude .git /tmp/site/ /tmp/gh-pages/
+          cd /tmp/gh-pages
+          touch .nojekyll
+          git add -A
+          git commit -m "Deploy web v1.0.93+94" || true
+          git push origin HEAD:gh-pages
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.93 iltm-menu-v1.0.93.apk iltm-menu.apk --target "$GITHUB_SHA" --title "Taimei & MY v1.0.93+94" --notes $'## 更新内容\n\n- 顾客扫码页（guest）新增 A01 桌号支持，并隐藏下载 App 与 POS 入口。\n- 外带（TAKE）同样隐藏下载 App 与 POS 入口。\n- 修正版本显示为 v1.0.93（build 94）。\n\nAPK SHA-256：`437b516de92b9d14ac606c4e99f26449a27112479ddee50c83d68269ad8c0952`' --latest
