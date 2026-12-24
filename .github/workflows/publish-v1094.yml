@@ -1,0 +1,35 @@
+name: Publish v1.0.94+95
+on:
+  push:
+    branches: [publish-v1094]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK SHA-256
+        run: |
+          echo "95328b7dd0d86293034c0f7298259289fa023aef08ecde5c81c34ee1ab2765a4  iltm-menu-v1.0.94.apk" | sha256sum -c -
+          echo "95328b7dd0d86293034c0f7298259289fa023aef08ecde5c81c34ee1ab2765a4  iltm-menu.apk" | sha256sum -c -
+      - name: Deploy web to gh-pages
+        run: |
+          mkdir -p /tmp/site
+          unzip -q iltm-menu-web-v1.0.94.zip -d /tmp/site
+          test -f /tmp/site/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add /tmp/ghpages origin/gh-pages
+          rsync -a --delete --exclude .git /tmp/site/ /tmp/ghpages/
+          cd /tmp/ghpages
+          git add -A
+          git commit -m "Deploy web v1.0.94 (build 95)" || echo "No web changes"
+          git push origin HEAD:gh-pages
+      - name: Create release v1.0.94
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' '## 更新内容' '' '- 顾客扫码页 (guest) 新增 A01 桌号支持，并隐藏下载 App 与 POS 入口。' '- 外带 (TAKE) 同样隐藏下载 App 与 POS 入口。' '- 修正版本显示为 v1.0.94 (build 95)。' '' 'APK SHA-256：`95328b7dd0d86293034c0f7298259289fa023aef08ecde5c81c34ee1ab2765a4`' > /tmp/notes.md
+          gh release create v1.0.94 iltm-menu-v1.0.94.apk iltm-menu.apk --title "Taimei & MY v1.0.94+95" --notes-file /tmp/notes.md --latest
