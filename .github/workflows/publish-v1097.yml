@@ -1,0 +1,30 @@
+name: Publish v1.0.97+98 web
+on:
+  push:
+    branches: [publish-v1097]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release assets and verify APK SHA256
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v1.0.97 --repo ${{ github.repository }} --pattern 'iltm-menu.apk' --pattern 'iltm-menu-v1.0.97.apk' --pattern 'iltm-menu-web-v1.0.97.zip'
+          echo "fcfd4d36e528b51fcf0dda7e12104323f548600764057f1e673b03caba9a4ca8  iltm-menu.apk" | sha256sum -c -
+          echo "fcfd4d36e528b51fcf0dda7e12104323f548600764057f1e673b03caba9a4ca8  iltm-menu-v1.0.97.apk" | sha256sum -c -
+          ls -l iltm-menu.apk iltm-menu-v1.0.97.apk iltm-menu-web-v1.0.97.zip
+      - name: Deploy web to gh-pages and check guest onboarding strings
+        run: |
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q iltm-menu-web-v1.0.97.zip -d /tmp/site
+          if [ ! -f /tmp/site/index.html ]; then inner=$(find /tmp/site -maxdepth 2 -name index.html | head -1); d=$(dirname "$inner"); cp -a "$d"/. /tmp/site/; fi
+          test -f /tmp/site/index.html
+          echo '--- guest onboarding strings ---'
+          grep -R -a -o -E '.{0,40}(guest|Guest|访客).{0,80}' /tmp/site/main.dart.js | head -20 || true
+          echo '--- download/POS mentions in web bundle ---'
+          grep -R -a -c -E 'download|Download|下载|POS' /tmp/site/main.dart.js || true
+          cd /tmp/site && touch .nojekyll && git init -q -b gh-pages && git config user.email actions@github.com && git config user.name github-actions && git add -A && git commit -qm 'Deploy web v1.0.97+98' && git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git gh-pages
