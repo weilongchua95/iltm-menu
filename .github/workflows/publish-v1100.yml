@@ -1,0 +1,28 @@
+name: Publish web v1.0.100+101
+on:
+  push:
+    branches: [publish-v1100]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download web build and publish to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          gh release download v1.0.100 --pattern 'iltm-menu-web-v1.0.100.zip' --dir .
+          unzip -q iltm-menu-web-v1.0.100.zip -d site
+          grep -R "v1.0.100+101" -n site >/dev/null
+          touch site/.nojekyll
+          cd site
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy web v1.0.100+101"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin gh-pages
