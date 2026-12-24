@@ -1,0 +1,36 @@
+name: Publish v1.0.92
+on:
+  push:
+    branches: [publish-v1092]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK SHA256
+        run: |
+          echo "aa708e6189d7218096d2a29176f1d75fdfe2ce403dd621aec3234978b78460dd  iltm-menu-v1.0.92.apk" | sha256sum -c -
+          echo "aa708e6189d7218096d2a29176f1d75fdfe2ce403dd621aec3234978b78460dd  iltm-menu.apk" | sha256sum -c -
+          cmp iltm-menu-v1.0.92.apk iltm-menu.apk
+      - name: Deploy web to gh-pages
+        run: |
+          rm -rf /tmp/site && mkdir /tmp/site
+          unzip -q iltm-menu-web-v1.0.92.zip -d /tmp/site
+          test -f /tmp/site/index.html
+          grep -Eq '1\.0\.9[23]' /tmp/site/index.html
+          cd /tmp/site
+          git init -q -b gh-pages
+          git config user.name github-actions
+          git config user.email actions@github.com
+          touch .nojekyll
+          git add -A
+          git commit -qm 'Deploy web v1.0.92+93'
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gh-pages
+      - name: Create release v1.0.92
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '## 更新内容\n' > /tmp/notes.md
+          gh release create v1.0.92 iltm-menu-v1.0.92.apk iltm-menu.apk --target "$GITHUB_SHA" --title 'Taimei & MY v1.0.92' --notes-file /tmp/notes.md --latest
