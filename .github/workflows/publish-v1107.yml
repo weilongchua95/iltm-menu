@@ -1,0 +1,31 @@
+name: Publish web v1.0.107
+on:
+  push:
+    branches: [publish-v1107]
+    paths: ['.github/workflows/publish-v1107.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download web release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.107 --repo weilongchua95/iltm-menu --pattern 'iltm-menu-web-v1.0.107.zip'
+          mkdir -p site
+          unzip -q iltm-menu-web-v1.0.107.zip -d site
+          ls -la site
+          cat site/version.json
+          grep -q '"version":"1.0.107"' site/version.json
+          grep -q '"build_number":108' site/version.json
+          test -f site/index.html
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          commit_message: 'Publish web v1.0.107+108'
