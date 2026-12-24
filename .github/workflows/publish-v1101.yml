@@ -1,0 +1,30 @@
+name: Publish web v1.0.101+102
+on:
+  push:
+    branches: [publish-v1101]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release web zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site
+          gh release download v1.0.101 --repo ${{ github.repository }} --pattern iltm-menu-web-v1.0.101.zip --dir .
+          unzip -q iltm-menu-web-v1.0.101.zip -d site
+          ls site
+          cat site/version.json || true
+          grep -E '"version": ?"1.0.101"' site/version.json
+          grep -E '"build_number": ?"?102"?' site/version.json
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: Publish web v1.0.101+102
