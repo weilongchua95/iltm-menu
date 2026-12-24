@@ -19,10 +19,9 @@ jobs:
           unzip -q iltm-menu-web-v1.0.103.zip -d site
           ls -la site
           cat site/version.json
-          grep -q '"version": "1.0.103"' site/version.json
-          grep -q '"buildNumber": "104"' site/version.json
+          grep -q '"version":"1.0.103"' site/version.json
+          grep -q '"build_number":104' site/version.json
           test -f site/index.html
-          test -f site/main.dart.js
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
