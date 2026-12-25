@@ -10,11 +10,11 @@ permissions:
 
 concurrency:
   group: publish-web-v1113
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Download and deploy web v1.0.113
