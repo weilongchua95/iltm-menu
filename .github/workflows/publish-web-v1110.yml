@@ -12,13 +12,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           mkdir -p site && cd site
           gh release download v1.0.110 --repo "$GITHUB_REPOSITORY" --pattern 'iltm-menu-web-v1.0.110.zip'
           unzip -q iltm-menu-web-v1.0.110.zip && rm iltm-menu-web-v1.0.110.zip
-          if [ -d web ]; then mv web/* . 2>/dev/null || true; rmdir web 2>/dev/null || true; fi
-          test -f index.html
-          grep -q '"version": "1.0.110"' version.json
+          ls -la
+          index_path=$(find . -maxdepth 3 -name index.html | head -n 1)
+          test -n "$index_path"
+          cd "$(dirname "$index_path")"
+          ls -la
+          cat version.json
+          grep -Eq '"version"[[:space:]]*:[[:space:]]*"1.0.110"' version.json
           git init -b gh-pages
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
