@@ -1,0 +1,34 @@
+name: Publish web v1.0.112
+on:
+  push:
+    branches: [publish-v1112]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+      - name: Download and deploy web v1.0.112
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1.0.112 --repo weilongchua95/iltm-menu --pattern 'iltm-menu-web-v1.0.112.zip' --dir /tmp/release
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q /tmp/release/iltm-menu-web-v1.0.112.zip -d /tmp/site
+          test -f /tmp/site/index.html
+          test -f /tmp/site/main.dart.js
+          grep -q '1.0.112' /tmp/site/main.dart.js
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Deploy web v1.0.112'
+          git push origin gh-pages
