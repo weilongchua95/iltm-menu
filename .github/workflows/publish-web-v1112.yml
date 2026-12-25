@@ -16,15 +16,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           gh release download v1.0.112 --repo weilongchua95/iltm-menu --pattern 'iltm-menu-web-v1.0.112.zip' --dir /tmp/release
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/release/iltm-menu-web-v1.0.112.zip -d /tmp/site
-          test -f /tmp/site/index.html
-          test -f /tmp/site/main.dart.js
-          grep -q '1.0.112' /tmp/site/main.dart.js
+          find /tmp/site -maxdepth 3 -type f | head -n 50
+          index_path=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+          test -n "$index_path"
+          site_dir=$(dirname "$index_path")
+          test -f "$site_dir/main.dart.js"
+          cat "$site_dir/version.json" || true
+          grep -q '1.0.112' "$site_dir/version.json" "$site_dir/main.dart.js"
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a /tmp/site/. .
+          cp -a "$site_dir/." .
           touch .nojekyll
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
