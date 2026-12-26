@@ -1,0 +1,27 @@
+name: Publish web v1.0.118
+on:
+  push:
+    branches: [publish-v1118]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download web zip from release
+        run: |
+          curl -fL -o web.zip https://github.com/weilongchua95/iltm-menu/releases/download/v1.0.118/iltm-menu-web-v1.0.118.zip
+          mkdir site
+          unzip -o web.zip -d site
+          cat site/version.json
+          grep -q '1.0.118' site/version.json
+          grep -q '119' site/version.json
+          ls -la site
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./site
+          force_orphan: true
+          commit_message: Deploy web v1.0.118
