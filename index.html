@@ -160,7 +160,7 @@ textarea{width:100%;min-height:140px;font-size:14px;line-height:1.6;padding:10px
 #moveModal{display:none;position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:24px}
 .moveBox{background:#fff;border-radius:18px;max-width:340px;width:100%;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .moveBox input{width:100%;padding:12px;border:2px solid rgba(11,87,208,.35);border-radius:12px;font-size:20px;font-weight:900;text-align:center;font-family:inherit;margin:12px 0}
-#toast{display:none;position:fixed;top:64px;max-width:92vw;left:50%;transform:translateX(-50%);z-index:70;background:rgba(15,23,42,.92);color:#fff;font-weight:800;font-size:12px;padding:9px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.3);white-space:nowrap}
+#toast{display:none;position:fixed;top:64px;z-index:200;max-width:92vw;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;font-weight:800;font-size:12px;padding:9px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.3);white-space:nowrap}
 #updModal{display:none;position:fixed;inset:0;z-index:99;background:rgba(20,10,20,.72);align-items:center;justify-content:center;padding:20px}
 .updBox{background:#fff;border-radius:18px;border:3px solid #0B57D0;max-width:460px;width:100%;padding:18px}
 .card.soldout{filter:grayscale(1);opacity:.55}.soldTag{display:inline-block;font-size:9px;font-weight:900;color:#fff;background:#64748b;border-radius:999px;padding:1px 6px;vertical-align:middle;white-space:nowrap}
@@ -518,6 +518,11 @@ body.posMode .empty{color:#94a3b8}
 .posPickBtn .chev{margin-left:auto;color:#f472b6;font-size:24px}
 .posModalOverlay{position:fixed;inset:0;z-index:90;background:rgba(2,6,16,.72);display:none;align-items:center;justify-content:center;padding:16px}
 .posModalOverlay.open{display:flex}
+.printChoiceBtn{display:block;width:100%;margin-top:10px;background:#1e293b;border:1px solid #334155;color:#e5eaf3;border-radius:14px;padding:16px 12px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}
+.printChoiceBtn small{display:block;font-size:13px;color:#94a3b8;font-weight:800;margin-top:3px}
+.printChoiceBtn.both{background:linear-gradient(135deg,#0B57D0,#C8376D);border-color:transparent;color:#fff}
+.printChoiceBtn.both small{color:#ffe4ef}
+.printChoiceBtn.cancel{text-align:center;background:transparent}
 .posModalCard{background:#151d2c;border:1px solid #334155;border-radius:20px;width:min(740px,96vw);max-height:90vh;overflow-y:auto;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .posModalHead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .posModalHead h3{margin:0;font-size:21px;color:#fff}
@@ -633,7 +638,7 @@ body.posMode .empty{color:#94a3b8}
    flicker / scroll-jump when tapping keys or scrolling. */
 #posPayModal{overscroll-behavior:contain;touch-action:pan-y}
 #posPayModal .posPayModalCard{height:min(92dvh,92vh);max-height:min(92dvh,92vh);display:flex;flex-direction:column;overflow:hidden;padding:0;overscroll-behavior:contain;contain:layout paint}
-/* v1.0.130: one 付款 button fixed at checkout bottom (Chua: old button
+/* v1.0.131: one 付款 button fixed at checkout bottom (Chua: old button
    seemed to do nothing, real confirm was below the fold). Content
    scrolls above it; no scrolling needed to complete payment. */
 .posCheckoutScroll{flex:1;min-height:0;overflow-y:auto;padding:18px 18px 12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
@@ -1492,14 +1497,14 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月27日晚上",title:"点付款就付款，点刷卡就出单",story:"伟龙看着结账页说：加入付款应该不用加个加入，直接付款两个字就好了，然后一点就付款了。或者我一点付款，就是刚刚好那个价钱就付款了；如果是我点其他的50块还是打别的号码，可能顾客给43，我自己打43，然后再按付款就进去。那个刷卡我点刷卡它不会自己出单，应该点刷卡它自己出单的，因为这个没有NFC功能，就类似付款这样直接点就直接进单了。这个只是一个模拟付款，没有真实收到的，但是我们也是要做的最好。于是按钮只写付款：没打数目点付款就是刚刚好付清出单；点RM10/20/50/100或者自己打数目再点付款，现金找零自动算，付清同一 tap 出柜台收据清桌；打少过应收就是分单付款，剩下的继续付。点刷卡、电子钱包不用再点别的，直接付刚刚好、自动出单清桌——这是模拟付款，没有NFC、不会真的扣钱，但流程做到跟真的收银机一样顺。QR照旧先亮商家码给顾客扫，看到钱到了点付款确认。他又说：不对，刚刚那个按钮好像是没有作用的，要拉到最下面才是的。于是付款按钮定在结账页最下面一直看得到，不用拉下去找，点下去马上付款出单；下面重复的完成按钮拿掉，只剩一个付款。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月27日晚上",title:"点付款就付款，点刷卡就出单",story:"伟龙看着结账页说：加入付款应该不用加个加入，直接付款两个字就好了，然后一点就付款了。或者我一点付款，就是刚刚好那个价钱就付款了；如果是我点其他的50块还是打别的号码，可能顾客给43，我自己打43，然后再按付款就进去。那个刷卡我点刷卡它不会自己出单，应该点刷卡它自己出单的，因为这个没有NFC功能，就类似付款这样直接点就直接进单了。这个只是一个模拟付款，没有真实收到的，但是我们也是要做的最好。于是按钮只写付款：没打数目点付款就是刚刚好付清出单；点RM10/20/50/100或者自己打数目再点付款，现金找零自动算，付清同一 tap 出柜台收据清桌；打少过应收就是分单付款，剩下的继续付。点刷卡、电子钱包不用再点别的，直接付刚刚好、自动出单清桌——这是模拟付款，没有NFC、不会真的扣钱，但流程做到跟真的收银机一样顺。QR照旧先亮商家码给顾客扫，看到钱到了点付款确认。他又说：不对，刚刚那个按钮好像是没有作用的，要拉到最下面才是的。于是付款按钮定在结账页最下面一直看得到，不用拉下去找，点下去马上付款出单；下面重复的完成按钮拿掉，只剩一个付款。"},{date:"2026年12月27日晚上",title:"打印点一下，选哪一张",story:"伟龙看着柜台页说：我的意思是一进单就是一样两张单这样子一张单出，但是是分开打，然后这个按钮你可以点一下，可以分两个吗？就是点一下，我有两个选择，一个是厨房的，一个是确认单。于是新订单进单照旧自动分开印两张，一张一张出：先厨房单，后顾客确认单。柜台那个打印按钮改成点一下跳出选择：打印厨房单只印厨房那张，打印确认单只印确认那张，也可以两张都打印。旧的分开打印和重打两个按钮合成一个打印，不再重复、不用猜按哪个。"},{date:"2026年12月27日晚上",title:"单卡住要能救，作废不用猜密码",story:"伟龙截图说：这里有 bug，我打到 46.4，应该是不能给我进才对的，然后他给我进，单就卡在这里也不能点进去，也不能结账。查出来：应收 RM53.82，打 RM46.40 是还没付清，本来就不能结账完成；但关掉再开结账，刚打的钱会被清掉，按钮又可能被卡住状态挡着，看起来整张单死掉。于是打不够钱会讲清还差多少、不能结账、继续付剩下的；已打的钱关掉再开还在；结账按钮有单就按得到，卡住状态自己过期，结账出错单还在可以再试。他又点作废这道，跳出要经理密码，说：点错的经理密码又打不到，要打什么密码，又没有设置过。于是没设置过经理密码就不用打密码，也没有藏着的默认密码锁人；自己在设置设了经理密码后才要打。作废、整桌作废、退款都改成应用里面中文弹窗选原因，不再跳难看的浏览器小窗。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
  +HISTORY_ENTRIES.map(e=>`<div class="histItem"><div class="histDate">${esc(e.date)}</div><div class="histTitle">${esc(e.title)}</div><div class="histStory">${esc(e.story)}</div></div>`).join("")
  +`</div>`}
 function legalHtml(){const d=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
-return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.130</div></div></div>`
+return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.131</div></div></div>`
 +d(L("隐私政策","Privacy Policy"),L("本应用只保存点单所需资料：桌号/取餐方式、菜品、选项、备注、订单状态、售完与价钱设置。资料保存在本机，并同步到云端订单系统供厨房与柜台处理订单。我们不出售个人资料。请勿在备注填写身份证、银行卡等敏感资料。","This app stores only ordering data: table/pickup, dishes, options, notes, order status, sold-out and price settings, on this device and synced to the cloud order system for kitchen and counter use. We do not sell personal data. Do not put ID or bank card details in notes."))
 +d(L("服务条款","Terms of Service"),L("使用本应用即表示同意：下单前请核对菜品、选项、桌号与金额；订单送出后如需更改或取消，请直接联系门店工作人员。菜单图片仅供参考，实际出品以门店为准。内部 SOP 内容只供内部使用，未经许可不得外传。","By using this app you agree to check dishes, options, table and total before ordering; to change or cancel a sent order, contact store staff. Photos are for reference only. Internal SOP content is for internal use and must not be shared without permission."))
 +d(L("免责声明","Disclaimer"),L("本应用按现状提供。价钱、售完状态、做法与菜谱可能与门店实际有出入，其中参考做法/参考配比待正式 SOP 确认，不应当作正式标准。因网络、设备或第三方服务中断造成的订单延误、重复或遗失，工作室不承担由此产生的损失；有疑问请以门店现场确认为准。所有餐点不含猪肉及猪油的标示以门店公布为准，过敏人士请先向工作人员确认成分。","Provided as-is. Prices, sold-out status, methods and recipes may differ from the store; reference methods await official SOP confirmation. The studio is not liable for loss from network, device or third-party interruption; confirm with the store. Allergy sufferers should confirm ingredients with staff."))
@@ -1547,7 +1552,7 @@ function settingsGroupBody(k){const pc=Object.keys(prices).length,ec=Object.keys
  `<button class="setRow" id="musicToggleBtn" role="switch" aria-checked="${musicPlaying}" onclick="toggleMusic()"><span class="ic">🎵</span><span class="tx">${L("主题曲","Theme Song")}<span class="ds">${musicPlaying?L("播放中（循环）","Playing (loop)"):L("点播放才开始","Tap to play")}</span></span><span class="switch${musicPlaying?" on":""}"></span></button>`+
  setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()")+
  setRow("🔑",L("更换进入密码","Change Entry Password"),L("重新设定打密码进来的密码","Set a new entry password"),"gateChangePw()")+
- setRow("🔄",L("检查更新","Check for Updates"),"v1.0.130","checkUpdate(true)")+aboutSettingsHtml()+
+ setRow("🔄",L("检查更新","Check for Updates"),"v1.0.131","checkUpdate(true)")+aboutSettingsHtml()+
  setRow("🧾",L("清空订单","Clear Order"),cartTotal()?cartTotal()+" 件":L("现在是空的","Empty now"),"settingsClearCart()",true)+
  setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true)+
  setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 道菜改过":L("全部是默认价","All default"),"settingsRestorePrices()",true)+
@@ -2458,7 +2463,7 @@ if(cat==="台式茶饮")h+=`<p style="font-weight:700;color:#0B57D0;font-size:12
 if(!h)h=`<div class="empty">${L("找不到这道菜","No dish found")}</div>`;
 }
 document.getElementById("menuList").innerHTML=h;
-document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.130`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
+document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.131`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
 }
 /* queue */
 function renderQueueMeta(){renderBadges()}
@@ -2805,10 +2810,10 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
    备份/恢复 JSON, 员工 PIN roles + clock in/out, e-Invoice/MyInvois
    record (NOT submitted to LHDN without credentials). All local +
    existing Firebase cloud, no paid external service. Simple Chinese. */
-let posCfg={rounding:true,managerPin:"2468",currentStaff:"",shiftDate:""};
+let posCfg={rounding:true,managerPin:"",managerPinSet:false,currentStaff:"",shiftDate:""};
 try{const _p=JSON.parse(localStorage.getItem("iltm-pos-cfg")||"null");
  if(_p&&typeof _p==="object"){posCfg.rounding=_p.rounding!==false;
-  if(_p.managerPin)posCfg.managerPin=String(_p.managerPin);
+  if(_p.managerPinSet&&_p.managerPin){posCfg.managerPin=String(_p.managerPin);posCfg.managerPinSet=true}
   posCfg.currentStaff=String(_p.currentStaff||"");posCfg.shiftDate=String(_p.shiftDate||"")}}catch(e){}
 function savePosCfg(){try{localStorage.setItem("iltm-pos-cfg",JSON.stringify(posCfg))}catch(e){}}
 let posOps={voids:[],refunds:[],cashMoves:[],voidLines:{},guests:{}};
@@ -2883,12 +2888,18 @@ function clockOut(name){
  name=String(name||posCfg.currentStaff||"").trim();
  const rec=[...sysData.attendance].reverse().find(x=>x.name===name&&!x.outAt);
  if(!rec)return false;rec.outAt=Date.now();saveSysData();return true}
-function managerPinOk(pin){return String(pin||"")===String(posCfg.managerPin||"")}
+function managerPinIsSet(){return !!(posCfg.managerPinSet&&posCfg.managerPin)}
+function managerPinOk(pin){return !managerPinIsSet()||String(pin||"")===String(posCfg.managerPin||"")}
 function requireManager(pin){
+ /* v1.0.131 (Chua 27 Dec 9:47pm): never set a manager PIN = no PIN
+    asked, no unknown default lockout. Only a PIN he set himself
+    in Settings is ever required. */
+ if(!managerPinIsSet())return true;
  if(managerPinOk(pin))return true;
- toast("🔒 要经理 PIN 才可以做这个");return false}
+ toast("🔒 经理密码不对，再打一次");return false}
 function setManagerPin(pin){if(String(pin||"").length<4)return false;
- posCfg.managerPin=String(pin);savePosCfg();return true}
+ posCfg.managerPin=String(pin);posCfg.managerPinSet=true;savePosCfg();return true}
+function clearManagerPin(){posCfg.managerPin="";posCfg.managerPinSet=false;savePosCfg();return true}
 /* ---- members ---- */
 function memberFind(phone){phone=normalizePhone(phone);
  return sysData.members.find(m=>normalizePhone(m.phone)===phone)||null}
@@ -2981,7 +2992,16 @@ function posBillCalc(list,opts){
   redeemAmount:redeemAmt,memberRate:_md.pct,memberFirst:_md.isNew,memberBirthday:!!_md.isBirthday,subtotal:subtotal,svc:tc.svc,svcRate:tc.svcRate,tax:tc.tax,taxRate:tc.rate,
   total:tc.total,cashPayable:round2(cashPayable),roundingDiff:round2(cashPayable-tc.total),member:member}}
 let posPayState=null,posCheckoutBusy={};
+function posCheckoutBusyActive(table){
+ const t=posCheckoutBusy[normTable(table)];
+ if(!t)return false;
+ if(Date.now()-t>4000){delete posCheckoutBusy[normTable(table)];return false}
+ return true}
 function posPayInit(table){
+ /* v1.0.131 stuck-order fix: reopening checkout must not wipe a
+    partial payment already entered (e.g. RM46.40 of RM53.82). */
+ if(posPayState&&normTable(posPayState.table)===normTable(table)&&posPayState.payments&&posPayState.payments.length)
+  return posPayState;
  const _mo=(typeof posPayList==="function"?posPayList(table):[]).find(o=>o.memberPhone);
  if(_mo&&!memberFind(_mo.memberPhone))memberAdd(_mo.memberPhone,_mo.memberName||"会员",0);
  posPayState={table:table,method:"cash",tender:"",payments:[],discountType:"pct",discountValue:0,
@@ -2999,7 +3019,7 @@ function posPayBill(){
 function posSelectMethod(table,m){
  if(!posPayState||normTable(posPayState.table)!==normTable(table))posPayInit(table);
  posPayState.method=m;posCheckoutOpen=true;
- /* v1.0.130 (Chua 27 Dec 9:34pm): tap 刷卡/电子钱包 = pay exact
+ /* v1.0.131 (Chua 27 Dec 9:34pm): tap 刷卡/电子钱包 = pay exact
     remaining + print receipt + clear, one tap. Simulated payment
     only (no NFC, no real charge) — record + 出单 like a real POS.
     Cash stays select-then-amount (change); QR methods first show
@@ -3046,7 +3066,7 @@ function posAddPayment(amount){
  posPayState.tender="";
  if(curTab==="counter")renderCounter();
  return true}
-/* v1.0.130: the 付款 button. No amount typed = pay exact remaining
+/* v1.0.131: the 付款 button. No amount typed = pay exact remaining
    （刚刚好）; quick RM10/20/50/100 or typed amount (e.g. 43) = record
    that amount, cash change calculated. Covered in full -> complete
    checkout + print counter receipt + clear table in the same tap.
@@ -3061,7 +3081,8 @@ function posPayNow(exactOnly){
   if(!posAddPayment())return false;
   b=posPayBill()}
  if(b.remaining<=0.004)return completeCheckout(table);
- toast("⚠️ 还差 "+rm(b.remaining)+" 没付清");
+ posCheckoutOpen=true;
+ toast("⚠️ 还差 "+rm(b.remaining)+" 没付清，不能结账，继续付剩下的");
  if(curTab==="counter")renderCounter();
  return true}
 function posRemovePayment(i){
@@ -3188,14 +3209,15 @@ function mergeTables(fromTable,toCode){
 /* ---- complete checkout (split payments must cover payable) ---- */
 function completeCheckout(table){
  table=table||(posPayState&&posPayState.table);
- if(posCheckoutBusy[normTable(table)])return false;
+ if(posCheckoutBusyActive(table))return false;
  const list=posPayList(table);if(!list.length)return false;
  if(!posPayState||normTable(posPayState.table)!==normTable(table))posPayInit(table);
  let bill=posPayBill();
  if(!posPayState.payments.length)posAddPayment(bill.remaining);
  bill=posPayBill();
  if(bill.remaining>0.004){toast("⚠️ 还差 "+rm(bill.remaining)+" 没付清");return false}
- posCheckoutBusy[normTable(table)]=true;posCheckoutOpen=false;
+ posCheckoutBusy[normTable(table)]=Date.now();posCheckoutOpen=false;
+ try{
  const payments=posPayState.payments.slice();
  const change=round2(payments.reduce((a,p)=>a+(p.change||0),0));
  const hasCash=payments.some(p=>p.method==="cash");
@@ -3231,6 +3253,10 @@ function completeCheckout(table){
  renderBadges();
  toast("✅ 已结账 "+rm(payableStamp)+(change>0?" · 找零 "+rm(change):"")+
   (pointsEarned?" · 会员+"+pointsEarned+"分":"")+(printed?" · 收据打印中":" · 订单记录可重打收据"));
+ }catch(e){
+  delete posCheckoutBusy[normTable(table)];posCheckoutOpen=true;
+  toast("⚠️ 结账没完成，单还在，再点结账试一次");
+  if(curTab==="counter")renderCounter();return false}
  setTimeout(()=>{delete posCheckoutBusy[normTable(table)];if(curTab==="counter")renderCounter()},800);
  return true}
 function checkoutTable(table,m){
@@ -3393,24 +3419,56 @@ function posOpsBarHtml(tableName,list){
   <option value="">🔀 合桌到…</option>${others.map(c=>`<option value="${c}">${c}桌</option>`).join("")}</select>
  <button onclick="posVoidTablePrompt('${escAttr(tableName)}')">🚫 整桌作废</button>
  </div>`}
-function posVoidPrompt(oid,idx){
- const reason=typeof prompt==="function"?prompt("作废原因：点错 / 顾客不要 / 厨房没货 / 其他","点错"):null;
- if(reason===null)return;
- const pin=typeof prompt==="function"?prompt("经理 PIN",""):null;
- if(pin===null)return;
- voidItem(oid,idx,VOID_REASONS.includes(reason)?reason:"其他",pin)}
-function posVoidTablePrompt(table){
- const reason=typeof prompt==="function"?prompt("整桌作废原因：点错 / 顾客不要 / 厨房没货 / 其他","顾客不要"):null;
- if(reason===null)return;
- const pin=typeof prompt==="function"?prompt("经理 PIN",""):null;
- if(pin===null)return;
- voidTable(table,VOID_REASONS.includes(reason)?reason:"其他",pin)}
-function posRefundPrompt(oid){
- const amt=typeof prompt==="function"?prompt("退款金额 RM",""):null;if(amt===null)return;
- const method=typeof prompt==="function"?prompt("退款方式：cash 现金 / card 刷卡 / ewallet 电子钱包 / duitnow DuitNow QR / tng Touch 'n Go QR / maybank Maybank QR","cash"):null;if(method===null)return;
- const reason=typeof prompt==="function"?prompt("退款原因","其他"):null;if(reason===null)return;
- const pin=typeof prompt==="function"?prompt("经理 PIN",""):null;if(pin===null)return;
- refundOrder(oid,Number(amt),method.trim(),reason,pin)}
+/* v1.0.131: in-app Chinese modal for void/refund — never browser
+   prompt() (ugly file:// dialog). PIN field only when he set one. */
+let managerAction=null;
+function openManagerAction(a){
+ managerAction=Object.assign({reason:a.kind==="voidTable"?"顾客不要":"点错",pin:"",amt:"",method:"cash"},a);
+ let el=document.getElementById("managerOverlay");
+ if(!el&&document.createElement&&document.body&&document.body.appendChild){
+  el=document.createElement("div");el.id="managerOverlay";document.body.appendChild(el)}
+ if(!el)return false;
+ renderManagerAction();return true}
+function renderManagerAction(){
+ const el=document.getElementById("managerOverlay");if(!el||!managerAction)return;
+ const a=managerAction;
+ const title=a.kind==="voidItem"?"作废这道菜":a.kind==="voidTable"?"整桌作废":"退款";
+ const reasons=VOID_REASONS.map(r=>`<button class="printChoiceBtn${a.reason===r?" both":""}" style="padding:12px" onclick="managerAction.reason='${r}';renderManagerAction()">${r}${a.reason===r?" ✓":""}</button>`).join("");
+ const methods=[["cash","现金"],["card","刷卡"],["ewallet","电子钱包"],["duitnow","DuitNow QR"],["tng","Touch 'n Go QR"],["maybank","Maybank QR"]]
+  .map(m=>`<button class="printChoiceBtn${a.method===m[0]?" both":""}" style="padding:10px" onclick="managerAction.method='${m[0]}';renderManagerAction()">${m[1]}${a.method===m[0]?" ✓":""}</button>`).join("");
+ el.className="posModalOverlay open";
+ el.innerHTML=`<div class="posModalCard" style="width:min(460px,96vw)">
+  <div class="posModalHead"><div><h3>${title}</h3><div class="sub2">${managerPinIsSet()?"打经理密码确认":"还没设置经理密码，不用打密码"}</div></div>
+  <button class="posModalX" onclick="closeManagerAction()" aria-label="✕">✕</button></div>
+  <div style="color:#e5eaf3;font-weight:900;margin-top:6px">原因</div>${reasons}
+  ${a.kind==="refund"?`<div style="color:#e5eaf3;font-weight:900;margin-top:12px">退款金额 RM</div>
+  <input id="mgrAmt" type="number" inputmode="decimal" value="${escAttr(a.amt)}" placeholder="0.00" style="width:100%;padding:14px;border-radius:12px;font-size:20px;font-weight:900;margin-top:6px" oninput="managerAction.amt=this.value">
+  <div style="color:#e5eaf3;font-weight:900;margin-top:12px">退款方式</div>${methods}`:""}
+  ${managerPinIsSet()?`<div style="color:#e5eaf3;font-weight:900;margin-top:12px">经理密码</div>
+  <input id="mgrPinIn" type="password" inputmode="numeric" value="${escAttr(a.pin)}" placeholder="打经理密码" style="width:100%;padding:14px;border-radius:12px;font-size:20px;font-weight:900;margin-top:6px" oninput="managerAction.pin=this.value">`:""}
+  <button class="printChoiceBtn both" style="text-align:center" onclick="confirmManagerAction()">确认${title}</button>
+  <button class="printChoiceBtn cancel" onclick="closeManagerAction()">取消</button>
+ </div>`;
+ el.onclick=function(ev){if(ev&&ev.target===el)closeManagerAction()}}
+function closeManagerAction(){
+ const el=document.getElementById("managerOverlay");
+ if(el){el.className="posModalOverlay";el.innerHTML=""}
+ managerAction=null;return true}
+function confirmManagerAction(){
+ const a=managerAction;if(!a)return false;
+ const amtEl=document.getElementById("mgrAmt");if(amtEl&&amtEl.value)a.amt=amtEl.value;
+ const pinEl=document.getElementById("mgrPinIn");if(pinEl&&pinEl.value)a.pin=pinEl.value;
+ let ok=false;
+ if(a.kind==="voidItem")ok=voidItem(a.oid,a.idx,a.reason,a.pin);
+ else if(a.kind==="voidTable")ok=voidTable(a.table,a.reason,a.pin);
+ else if(a.kind==="refund"){
+  if(!(Number(a.amt)>0)){toast("⚠️ 先打退款金额");return false}
+  ok=!!refundOrder(a.oid,Number(a.amt),a.method,a.reason,a.pin)}
+ if(ok)closeManagerAction();
+ return ok}
+function posVoidPrompt(oid,idx){return openManagerAction({kind:"voidItem",oid:oid,idx:idx})}
+function posVoidTablePrompt(table){return openManagerAction({kind:"voidTable",table:table})}
+function posRefundPrompt(oid){return openManagerAction({kind:"refund",oid:oid})}
 /* v1.0.93 takeaway call-next: today's takeaway orders by queue number */
 let calledTakeawayNo="";try{calledTakeawayNo=localStorage.getItem("iltm-called-takeaway")||""}catch(e){}
 function takeawayOrdersToday(){const day=takeawayDayOf();
@@ -3521,7 +3579,7 @@ function renderSys(){
    <textarea id="restoreText" placeholder="把备份 JSON 贴在这里恢复" rows="4"></textarea>
    <button onclick="restoreBackup(sysVal('restoreText'))">恢复备份</button></div>`}
  else if(sysModule==="staff"){
-  body=`<div class="sysHint">开班选员工，订单和 Z 单会记名字。作废/退款/大折扣要经理 PIN。</div>
+  body=`<div class="sysHint">开班选员工，订单和 Z 单会记名字。没设置经理密码时，作废/退款不用密码；自己设置了经理密码后才要打。</div>
   <div class="sysForm"><h4>👤 开班</h4>
    <select id="shiftStaff">${staffList().map(s=>`<option ${posCfg.currentStaff===s.name?"selected":""}>${esc(s.name)}</option>`).join("")}</select>
    <button onclick="openShift(sysVal('shiftStaff'));renderSys()">开班</button>
@@ -3539,7 +3597,8 @@ function renderSys(){
    <label class="sysCheck"><input type="checkbox" ${posCfg.rounding?"checked":""}
     onchange="posCfg.rounding=this.checked;savePosCfg();renderSys()"> 现金 5仙四舍五入</label>
    <input id="mgrPin" type="password" placeholder="新经理 PIN（至少4位）">
-   <button onclick="if(setManagerPin(sysVal('mgrPin')))toast('✅ 经理 PIN 已改');else toast('⚠️ PIN 至少4位')">改经理 PIN</button></div>
+   <button onclick="if(setManagerPin(sysVal('mgrPin')))toast('✅ 经理密码已设置');else toast('⚠️ 密码至少4位')">设置经理密码</button>
+   <button onclick="clearManagerPin();toast('✅ 经理密码已拿掉，作废不用密码')">拿掉经理密码</button></div>
   <div class="sysHint">考勤记录（最近）：<br>${sysData.attendance.slice(-8).reverse().map(a=>
    esc(a.name)+" "+new Date(a.inAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+
    " → "+(a.outAt?new Date(a.outAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"还没下班")).join("<br>")||"—"}</div>`}
@@ -4300,9 +4359,7 @@ ${lines}
 ${r.payments&&r.payments.length?`<div style="font-size:12px;font-weight:800;color:#475569;margin-top:6px">${r.payments.map(pay=>payMethodLabel(pay.method)+" "+rm(pay.amount)).join(" · ")}${r.changeDue?" · 找零 "+rm(r.changeDue):""}${r.staff?" · 员工 "+esc(r.staff):""}</div>`:""}
 <button class="counterBtn" onclick="printHistoryReceipt('${escAttr(r.oid)}')">🧾 ${L("重打收据","Reprint Receipt")}</button>
 <button class="counterBtn" onclick="posRefundPrompt('${escAttr(r.oid)}')">↩️ 退款</button>
-<button class="counterBtn" onclick="reprintOrder('${escAttr(r.oid)}')">🖨️ ${L("重打厨房单","Reprint Kitchen Ticket")}</button>
-<button class="counterBtn" onclick="printCustomerConfirm('${escAttr(r.oid)}')">☐ ${L("顾客确认单","Customer Confirmation")}</button>
-<button class="counterBtn" onclick="printAllSlips('${escAttr(r.oid)}')">🖨️ ${L("分开打印两张","Print Both Slips")}</button></div>`}
+<button class="counterBtn" onclick="openPrintChoices('${escAttr(r.oid)}')">🖨️ ${L("打印","Print")}</button></div>`}
 function renderHistoryRows(){
  const el=document.getElementById("orderHistoryRows");if(!el)return;
  const q=historySearch.trim();
@@ -4356,8 +4413,18 @@ function renderCounterPos(){
 let posTable="",posTableManual=false,posTableView="grid",posPickerOpen=false,posCheckoutOpen=false;
 function openPosTablePicker(){posPickerOpen=true;const m=document.getElementById("posTableModal");if(m&&m.classList)m.classList.add("open")}
 function closePosTablePicker(){posPickerOpen=false;const m=document.getElementById("posTableModal");if(m&&m.classList)m.classList.remove("open")}
-function openPosCheckout(table){if(table)posPayInit(table);posCheckoutOpen=true;if(curTab==="counter")renderCounter();const m=document.getElementById("posPayModal");if(m&&m.classList)m.classList.add("open")}
-function closePosCheckout(){posCheckoutOpen=false;const m=document.getElementById("posPayModal");if(m&&m.classList)m.classList.remove("open")}
+function openPosCheckout(table){
+ /* Stuck-order recovery: stale busy never blocks; staff tapping
+    结账 confirms any held large order, then checkout opens. */
+ if(table){delete posCheckoutBusy[normTable(table)];
+  posPayList(table).filter(o=>o.needsStaffConfirm&&!o.staffConfirmed)
+   .forEach(o=>secConfirmLargeOrder(o.oid));
+  posPayInit(table)}
+ posCheckoutOpen=true;if(curTab==="counter")renderCounter();
+ const m=document.getElementById("posPayModal");if(m&&m.classList)m.classList.add("open");return true}
+function closePosCheckout(){posCheckoutOpen=false;
+ const m=document.getElementById("posPayModal");if(m&&m.classList)m.classList.remove("open");
+ if(curTab==="counter")renderCounter()}
 try{posTableView=localStorage.getItem("iltm-pos-table-view")==="floor"?"floor":"grid"}catch(e){}
 /* floor-plan positions: default = user red circles (tables) + blue
    circle; long-press drags, release fixes + saves local and cloud
@@ -4637,14 +4704,13 @@ function renderCounter(){if(isGuestMode())return;const el=document.getElementByI
  ${tc.tax>0?`<div class="row"><span>${taxLabel(tc.rate)}</span><b>RM ${tc.tax.toFixed(2)}</b></div>`:""}
  <div class="row grand"><span>${T("应收总计","TOTAL DUE","JUMLAH","மொத்தம்")}</span><b>RM ${total.toFixed(2)}</b></div></div></div>`;
  const curPay=tableName?payMethodOf(tableName):"";
- const payBtn=(m,cls)=>`<button class="posPayBtn ${cls}" ${list.length&&!posCheckoutBusy[normTable(tableName)]?"":"disabled"} onclick="checkoutTable('${escAttr(tableName)}','${m}')">${payMethodLabel(m)}</button>`;
+ const payBtn=(m,cls)=>`<button class="posPayBtn ${cls}" ${list.length&&!posCheckoutBusyActive(tableName)?"":"disabled"} onclick="checkoutTable('${escAttr(tableName)}','${m}')">${payMethodLabel(m)}</button>`;
  const lastOid=list.length?list[list.length-1].oid:"";
  const pickLabel=cell.take?cell.label:cell.label+T("桌"," Table"," Meja"," மேசை");
  const right=`<div class="posPanel posPay">
- <button class="posCheckoutBtn" ${list.length&&!held.length&&!posCheckoutBusy[normTable(tableName)]?"":"disabled"} onclick="openPosCheckout('${escAttr(tableName)}')">${T("结账","Checkout","Bayar","செலுத்து")}<small>${list.length?esc(pickLabel)+" · RM "+total.toFixed(2):T("空桌","Empty table","Meja kosong","காலி மேசை")}</small></button>
+ <button class="posCheckoutBtn" ${list.length?"":"disabled"} onclick="openPosCheckout('${escAttr(tableName)}')">${T("结账","Checkout","Bayar","செலுத்து")}<small>${list.length?esc(pickLabel)+" · RM "+total.toFixed(2):T("空桌","Empty table","Meja kosong","காலி மேசை")}</small></button>
  <div class="posPayRow">
-  <button ${lastOid?"":"disabled"} onclick="printAllSlips('${escAttr(lastOid)}')">${T("分开打印","Print Both","Cetak 2 Slip","2 அச்சிடு")}<small>${T("厨房单+确认单","Kitchen+Confirm","Sah+Dapur","உறுதி+சமையலறை")}</small></button>
-   <button ${lastOid?"":"disabled"} onclick="reprintOrder('${escAttr(lastOid)}')">${T("重打","Reprint","Cetak Semula","மீண்டும் அச்சிடு")}<small>${T("厨房单","Kitchen ticket","Tiket dapur","சமையலறை")}</small></button>
+  <button ${lastOid?"":"disabled"} onclick="openPrintChoices('${escAttr(lastOid)}')">🖨️ ${T("打印","Print","Cetak","அச்சிடு")}<small>${T("厨房单 / 确认单","Kitchen / Confirmation","Dapur / Pengesahan","சமையலறை / உறுதி")}</small></button>
   <button onclick="posOrderEntry()">${T("加单","Add Order","Tambah Pesanan","ஆர்டர் சேர்")}<small>${T("同桌点单","Order for this table","Pesan untuk meja ini","இந்த மேசைக்கு")}</small></button>
  </div>${posQrHtml(cell)}</div>
  <div class="posModalOverlay${posCheckoutOpen?" open":""}" id="posPayModal" onclick="if(event.target===this)closePosCheckout()">
@@ -5746,6 +5812,39 @@ function printCustomerConfirm(oid){
  const ok=printerSend(customerConfirmLines(o).concat([{t:"",s:20}]),oid+":confirm:receipt");
  if(ok)toast(L("正在打印顾客确认单…","Printing customer confirmation…"));return ok}
 
+/* v1.0.131 print choices (Chua 27 Dec 9:43pm): new order auto
+   prints two separate slips one after another (kitchen, then
+   confirmation). Manual 打印 button opens choices: print kitchen
+   only, confirmation only, or both. */
+let printChoiceOid="";
+function openPrintChoices(oid){
+ printChoiceOid=oid||"";
+ let el=document.getElementById("printChoiceOverlay");
+ if(!el&&document.createElement&&document.body&&document.body.appendChild){
+  el=document.createElement("div");el.id="printChoiceOverlay";document.body.appendChild(el)}
+ if(!el)return false;
+ el.className="posModalOverlay open";
+ el.innerHTML=`<div class="posModalCard" style="width:min(460px,96vw)">
+  <div class="posModalHead"><div><h3>🖨️ ${L("打印哪一张？","Print which slip?")}</h3><div class="sub2">${L("点一个选择，只印那一张","Pick one; only that slip prints")}</div></div>
+  <button class="posModalX" onclick="closePrintChoices()" aria-label="✕">✕</button></div>
+  <button class="printChoiceBtn" onclick="printSlipChoice('kitchen')">🍳 ${L("打印厨房单","Print Kitchen Ticket")}<small>${L("只印厨房单一张","Kitchen slip only")}</small></button>
+  <button class="printChoiceBtn" onclick="printSlipChoice('confirm')">☐ ${L("打印确认单","Print Confirmation")}<small>${L("只印顾客确认单一张","Customer confirmation only")}</small></button>
+  <button class="printChoiceBtn both" onclick="printSlipChoice('both')">🖨️ ${L("两张都打印","Print Both")}<small>${L("先厨房单，后确认单，分开两张","Kitchen first, then confirmation, separate")}</small></button>
+  <button class="printChoiceBtn cancel" onclick="closePrintChoices()">${L("取消","Cancel")}</button>
+ </div>`;
+ el.onclick=function(ev){if(ev&&ev.target===el)closePrintChoices()};
+ return true}
+function closePrintChoices(){
+ const el=document.getElementById("printChoiceOverlay");
+ if(el){el.className="posModalOverlay";el.innerHTML=""}
+ printChoiceOid="";return true}
+function printSlipChoice(kind){
+ const oid=printChoiceOid;closePrintChoices();
+ if(!oid)return false;
+ if(kind==="kitchen")return reprintOrder(oid);
+ if(kind==="confirm")return printCustomerConfirm(oid);
+ return printAllSlips(oid)}
+
 function sessionReceiptLines(table,list,disc,pay){
  const sno=sessionNoOf(list[0])||activeSessionNo(table);
  const lines=[{t:"Taimei & MY",s:38,b:true,c:true},{t:PT("顾客收据","RECEIPT","RESIT PELANGGAN",""),s:30,b:true,c:true,r:"title"},{d:true}];
@@ -5899,10 +5998,11 @@ function autoPrintOrder(o){if(IS_WEB||printerCfg.auto===false||!printerCfg.addre
  if(o.createdAt&&Date.now()-o.createdAt>15*60*1000){markPrinted(o.oid);return} /* no backlog */
  printOrder(o,undefined,false)}
 let counterPrintMap={};
-function reprintOrder(oid){const rec=counterPrintMap[oid]||(historyOrder(oid)?{o:historyOrder(oid),disc:historyOrder(oid).disc}:null);if(!rec)return;
- if(IS_WEB){toast(L("网页版不能打印，请用安卓APP","Web cannot print; use the Android app"));return}
- if(!printerCfg.address){toast(L("先去设置连接打印机","Connect a printer in Settings first"));switchTab("settings");return}
- printerSend(kitchenTicketLines(rec.o),"");toast(L("正在重打厨房单…","Reprinting kitchen ticket…"))}
+function reprintOrder(oid){const rec=counterPrintMap[oid]||(historyOrder(oid)?{o:historyOrder(oid),disc:historyOrder(oid).disc}:null);if(!rec)return false;
+ if(IS_WEB){toast(L("网页版不能打印，请用安卓APP","Web cannot print; use the Android app"));return false}
+ if(!printerCfg.address){toast(L("先去设置连接打印机","Connect a printer in Settings first"));switchTab("settings");return false}
+ const ok=printerSend(kitchenTicketLines(rec.o).concat([{t:"",s:20}]),oid+":kitchen:receipt");
+ if(ok)toast(L("正在打印厨房单…","Printing kitchen ticket…"));return ok}
 window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
  if(e.type==="found"){const ex=printerFound.find(d=>d.address===e.address);
   if(ex){ex.name=e.name;ex.rssi=e.rssi;ex.likely=e.likely;ex.bonded=e.bonded||ex.bonded}
@@ -5946,7 +6046,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.130';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.131';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
