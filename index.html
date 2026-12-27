@@ -632,7 +632,15 @@ body.posMode .empty{color:#94a3b8}
    Fixed-height bottom sheet + in-place tender updates stop the
    flicker / scroll-jump when tapping keys or scrolling. */
 #posPayModal{overscroll-behavior:contain;touch-action:pan-y}
-#posPayModal .posPayModalCard{height:min(92dvh,92vh);max-height:min(92dvh,92vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;scrollbar-gutter:stable;contain:layout paint}
+#posPayModal .posPayModalCard{height:min(92dvh,92vh);max-height:min(92dvh,92vh);display:flex;flex-direction:column;overflow:hidden;padding:0;overscroll-behavior:contain;contain:layout paint}
+/* v1.0.130: one 付款 button fixed at checkout bottom (Chua: old button
+   seemed to do nothing, real confirm was below the fold). Content
+   scrolls above it; no scrolling needed to complete payment. */
+.posCheckoutScroll{flex:1;min-height:0;overflow-y:auto;padding:18px 18px 12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+.posPayFooter{position:sticky;bottom:0;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#151d2c;border-top:1px solid #334155;box-shadow:0 -10px 24px rgba(0,0,0,.45)}
+.posPayFooter .due{font-size:13px;font-weight:900;color:#94a3b8;white-space:nowrap}
+.posPayFooter .due b{display:block;font-size:20px;color:#fbbf24}
+.posPayFooter .posAddPayBtn{flex:1;padding:17px 14px;font-size:19px;border-radius:14px;background:linear-gradient(135deg,#059669,#10b981)}
 .posTenderDisplay{flex:1;min-width:0;font-size:24px;font-weight:900;padding:10px 12px;border-radius:12px;border:2px solid #f59e0b;background:#0f172a;color:#fff;text-align:right;min-height:52px;display:flex;align-items:center;justify-content:flex-end;user-select:none;-webkit-user-select:none}
 .posTenderDisplay.empty{color:#94a3b8}
 .posKeyBtn,.posQuickBtn,.posAddPayBtn{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1484,14 +1492,14 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月27日晚上",title:"点付款就付款，点刷卡就出单",story:"伟龙看着结账页说：加入付款应该不用加个加入，直接付款两个字就好了，然后一点就付款了。或者我一点付款，就是刚刚好那个价钱就付款了；如果是我点其他的50块还是打别的号码，可能顾客给43，我自己打43，然后再按付款就进去。那个刷卡我点刷卡它不会自己出单，应该点刷卡它自己出单的，因为这个没有NFC功能，就类似付款这样直接点就直接进单了。这个只是一个模拟付款，没有真实收到的，但是我们也是要做的最好。于是按钮只写付款：没打数目点付款就是刚刚好付清出单；点RM10/20/50/100或者自己打数目再点付款，现金找零自动算，付清同一 tap 出柜台收据清桌；打少过应收就是分单付款，剩下的继续付。点刷卡、电子钱包不用再点别的，直接付刚刚好、自动出单清桌——这是模拟付款，没有NFC、不会真的扣钱，但流程做到跟真的收银机一样顺。QR照旧先亮商家码给顾客扫，看到钱到了点付款确认。他又说：不对，刚刚那个按钮好像是没有作用的，要拉到最下面才是的。于是付款按钮定在结账页最下面一直看得到，不用拉下去找，点下去马上付款出单；下面重复的完成按钮拿掉，只剩一个付款。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
  +HISTORY_ENTRIES.map(e=>`<div class="histItem"><div class="histDate">${esc(e.date)}</div><div class="histTitle">${esc(e.title)}</div><div class="histStory">${esc(e.story)}</div></div>`).join("")
  +`</div>`}
 function legalHtml(){const d=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
-return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.129</div></div></div>`
+return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.130</div></div></div>`
 +d(L("隐私政策","Privacy Policy"),L("本应用只保存点单所需资料：桌号/取餐方式、菜品、选项、备注、订单状态、售完与价钱设置。资料保存在本机，并同步到云端订单系统供厨房与柜台处理订单。我们不出售个人资料。请勿在备注填写身份证、银行卡等敏感资料。","This app stores only ordering data: table/pickup, dishes, options, notes, order status, sold-out and price settings, on this device and synced to the cloud order system for kitchen and counter use. We do not sell personal data. Do not put ID or bank card details in notes."))
 +d(L("服务条款","Terms of Service"),L("使用本应用即表示同意：下单前请核对菜品、选项、桌号与金额；订单送出后如需更改或取消，请直接联系门店工作人员。菜单图片仅供参考，实际出品以门店为准。内部 SOP 内容只供内部使用，未经许可不得外传。","By using this app you agree to check dishes, options, table and total before ordering; to change or cancel a sent order, contact store staff. Photos are for reference only. Internal SOP content is for internal use and must not be shared without permission."))
 +d(L("免责声明","Disclaimer"),L("本应用按现状提供。价钱、售完状态、做法与菜谱可能与门店实际有出入，其中参考做法/参考配比待正式 SOP 确认，不应当作正式标准。因网络、设备或第三方服务中断造成的订单延误、重复或遗失，工作室不承担由此产生的损失；有疑问请以门店现场确认为准。所有餐点不含猪肉及猪油的标示以门店公布为准，过敏人士请先向工作人员确认成分。","Provided as-is. Prices, sold-out status, methods and recipes may differ from the store; reference methods await official SOP confirmation. The studio is not liable for loss from network, device or third-party interruption; confirm with the store. Allergy sufferers should confirm ingredients with staff."))
@@ -1539,7 +1547,7 @@ function settingsGroupBody(k){const pc=Object.keys(prices).length,ec=Object.keys
  `<button class="setRow" id="musicToggleBtn" role="switch" aria-checked="${musicPlaying}" onclick="toggleMusic()"><span class="ic">🎵</span><span class="tx">${L("主题曲","Theme Song")}<span class="ds">${musicPlaying?L("播放中（循环）","Playing (loop)"):L("点播放才开始","Tap to play")}</span></span><span class="switch${musicPlaying?" on":""}"></span></button>`+
  setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()")+
  setRow("🔑",L("更换进入密码","Change Entry Password"),L("重新设定打密码进来的密码","Set a new entry password"),"gateChangePw()")+
- setRow("🔄",L("检查更新","Check for Updates"),"v1.0.129","checkUpdate(true)")+aboutSettingsHtml()+
+ setRow("🔄",L("检查更新","Check for Updates"),"v1.0.130","checkUpdate(true)")+aboutSettingsHtml()+
  setRow("🧾",L("清空订单","Clear Order"),cartTotal()?cartTotal()+" 件":L("现在是空的","Empty now"),"settingsClearCart()",true)+
  setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true)+
  setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 道菜改过":L("全部是默认价","All default"),"settingsRestorePrices()",true)+
@@ -2450,7 +2458,7 @@ if(cat==="台式茶饮")h+=`<p style="font-weight:700;color:#0B57D0;font-size:12
 if(!h)h=`<div class="empty">${L("找不到这道菜","No dish found")}</div>`;
 }
 document.getElementById("menuList").innerHTML=h;
-document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.129`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
+document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.130`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
 }
 /* queue */
 function renderQueueMeta(){renderBadges()}
@@ -2991,6 +2999,12 @@ function posPayBill(){
 function posSelectMethod(table,m){
  if(!posPayState||normTable(posPayState.table)!==normTable(table))posPayInit(table);
  posPayState.method=m;posCheckoutOpen=true;
+ /* v1.0.130 (Chua 27 Dec 9:34pm): tap 刷卡/电子钱包 = pay exact
+    remaining + print receipt + clear, one tap. Simulated payment
+    only (no NFC, no real charge) — record + 出单 like a real POS.
+    Cash stays select-then-amount (change); QR methods first show
+    the merchant code for the customer to scan, then 付款 confirms. */
+ if(m==="card"||m==="ewallet")return posPayNow(true);
  if(curTab==="counter")renderCounter();return true}
 function posTenderPaint(){
  const d=document.getElementById("posTenderDisplay");
@@ -3030,6 +3044,24 @@ function posAddPayment(amount){
  else amt=Math.min(amt,b.remaining);
  posPayState.payments.push({method:m,amount:round2(amt),tender:round2(tender),change:change,at:Date.now()});
  posPayState.tender="";
+ if(curTab==="counter")renderCounter();
+ return true}
+/* v1.0.130: the 付款 button. No amount typed = pay exact remaining
+   （刚刚好）; quick RM10/20/50/100 or typed amount (e.g. 43) = record
+   that amount, cash change calculated. Covered in full -> complete
+   checkout + print counter receipt + clear table in the same tap.
+   Partial amount = split payment recorded, popup stays for the rest. */
+function posPayNow(exactOnly){
+ if(!posPayState)return false;
+ const table=posPayState.table;
+ if(!posPayList(table).length)return false;
+ let b=posPayBill();if(!b)return false;
+ if(b.remaining>0.004){
+  if(exactOnly)posPayState.tender="";
+  if(!posAddPayment())return false;
+  b=posPayBill()}
+ if(b.remaining<=0.004)return completeCheckout(table);
+ toast("⚠️ 还差 "+rm(b.remaining)+" 没付清");
  if(curTab==="counter")renderCounter();
  return true}
 function posRemovePayment(i){
@@ -3298,7 +3330,7 @@ function posCheckoutHtml(tableName,list,pickLabel){
   .map(k=>`<button class="posKeyBtn" onclick="posTenderKey('${k}')">${k}</button>`).join("");
  const pays=st.payments.map((p,i)=>`<div class="posBillRow"><span>${payMethodLabel(p.method)}${p.change?" · 收 "+rm(p.tender)+" 找 "+rm(p.change):""}</span><b>${rm(p.amount)} <button class="smallBtn" onclick="posRemovePayment(${i})">✕</button></b></div>`).join("");
  const member=st.memberPhone?memberFind(st.memberPhone):null;
- return `<div class="posModalHead"><div><h3>结账 · ${esc(pickLabel)}</h3>
+ return `<div class="posCheckoutScroll"><div class="posModalHead"><div><h3>结账 · ${esc(pickLabel)}</h3>
  <div class="sub2">分单付款 · 现金找零 · 折扣 · 会员</div></div>
  <button class="posModalX" onclick="closePosCheckout()" aria-label="✕">✕</button></div>
  <div class="posBillBox">
@@ -3319,7 +3351,7 @@ function posCheckoutHtml(tableName,list,pickLabel){
  ${QR_PAY[st.method]?qrPayHtml(st.method,b.remaining):""}
  <div class="posTenderRow"><span>${st.method==="cash"?"客人给":"这笔付"}</span>
  <div class="posTenderDisplay${st.tender?"":" empty"}" id="posTenderDisplay" role="textbox" aria-readonly="true" aria-label="付款金额">${esc(st.tender||b.remaining.toFixed(2))}</div>
- <button class="posAddPayBtn" onclick="posAddPayment()">＋ 加入付款</button></div>
+</div>
  <div class="posQuickRow">${quick}</div>
  ${st.method==="cash"?`<div class="posChangeDue">找零 <b id="posChangeDueVal">${rm(posChangeDue())}</b></div>`:""}
  <div class="posKeypad">${keys}</div>
@@ -3346,9 +3378,8 @@ function posCheckoutHtml(tableName,list,pickLabel){
  <label>Email <input value="${escAttr(st.buyerEmail)}" onchange="posPayState.buyerEmail=this.value"></label>
  </div>
  <div style="font-size:11px;color:#94a3b8;font-weight:700">e-Invoice 只记录资料导出合并申报，未经 LHDN 账号不会自动提交。</div>
- </details>
- <button class="posCompleteBtn" ${b.remaining>0.004?"disabled":""} onclick="completeCheckout('${escAttr(tableName)}')">
- ✅ 完成收款 · 出收据清桌 ${rm(b.payable)}</button>`}
+ </details></div>
+ <div class="posPayFooter"><span class="due">还差<b>${rm(b.remaining)}</b></span><button class="posAddPayBtn" onclick="posPayNow()">付款</button></div>`}
 function posOpsBarHtml(tableName,list){
  if(!list.length)return "";
  const others=TABLE_BUTTONS.filter(c=>normTable(c)!==normTable(tableName));
@@ -3693,7 +3724,7 @@ function qrPayHtml(method,amount){const q=QR_PAY[method];if(!q)return "";
  return `<div class="duitnowBox"><div style="font-weight:900;color:${q.color}">${q.icon} ${q.name}</div>
  <img src="${qrPayCfg[method].img}" alt="${q.name}" onclick="qrShowFull('${method}',${Number(amount)||0})" style="cursor:pointer">
  <div class="amt" style="color:${q.color}">${rm(amount)}</div><div class="hint">点 QR 图放大全屏给顾客扫</div>
- <div class="hint">${T("顾客扫这个码，用 "+q.apps+" 付上面金额；员工看到收到钱，才点加入付款 / 结账。","Customer scans this code and pays the amount above with "+q.apps+"; staff confirms only after money arrives.","Pelanggan imbas kod ini dan bayar jumlah di atas; sahkan selepas wang diterima.","")}</div>
+ <div class="hint">${T("顾客扫这个码，用 "+q.apps+" 付上面金额；员工看到收到钱，才点付款。","Customer scans this code and pays the amount above with "+q.apps+"; staff confirms only after money arrives.","Pelanggan imbas kod ini dan bayar jumlah di atas; sahkan selepas wang diterima.","")}</div>
  <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px"><button class="smallBtn grey" onclick="qrLock()">🔒 隐藏 / 锁上</button><button class="smallBtn grey" onclick="qrToggleHidden()">🙈 隐藏全部 QR</button></div></div>`}
 function duitnowPayHtml(amount){return qrPayHtml("duitnow",amount)}
 const PAY_METHODS=["cash","card","ewallet","duitnow","tng","maybank"];
@@ -4568,7 +4599,7 @@ function posQrHtml(cell){const k=posQrSelected(cell),rows=TABLE_QR_MATRIX[k];
 function openPosQrFull(){posQrFullOpen=true;const el=document.getElementById("posQrFull");if(el)el.classList.add("open")}
 function closePosQrFull(){posQrFullOpen=false;const el=document.getElementById("posQrFull");if(el)el.classList.remove("open")}
 function renderCounter(){if(isGuestMode())return;const el=document.getElementById("counterList");if(!el)return;
- const _oldCard=typeof document.querySelector==="function"?document.querySelector("#posPayModal .posPayModalCard"):null;
+ const _oldCard=typeof document.querySelector==="function"?document.querySelector("#posPayModal .posCheckoutScroll"):null;
  const _payScroll=_oldCard?_oldCard.scrollTop||0:0;
  renderPosBar();
  const orders=counterOrders();
@@ -4629,7 +4660,7 @@ function renderCounter(){if(isGuestMode())return;const el=document.getElementByI
   </div></div>`;
  renderSettlementList();renderOrderHistory();renderCounterPos();
  if(posCheckoutOpen&&_payScroll&&typeof document.querySelector==="function"){
-  const _newCard=document.querySelector("#posPayModal .posPayModalCard");
+  const _newCard=document.querySelector("#posPayModal .posCheckoutScroll");
   if(_newCard)_newCard.scrollTop=_payScroll}}
 /* recipes */
 function renderRecipes(){if(isGuestMode())return;
@@ -5915,7 +5946,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.129';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.130';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
