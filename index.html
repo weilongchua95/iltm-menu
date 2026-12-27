@@ -917,7 +917,7 @@ body.dev-phone .coChange{font-size:15px;margin-top:6px}
 #view-menu .chips.catRail{flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;flex:0 0 66px;width:66px;position:sticky;top:calc(var(--hdrH,64px) + 56px);max-height:calc(100dvh - var(--hdrH,64px) - 150px);padding:2px 0 10px;scrollbar-width:none}
 #view-menu .catRail .chip{width:100%;height:auto;min-height:40px;justify-content:center;text-align:center;white-space:normal;line-height:1.2;padding:5px 3px;border-radius:11px;font-size:12px}
 #menuList{flex:1;min-width:0;padding-bottom:96px}
-/* v1.0.123 (Chua): rail a bit smaller, dish cards compact — photo,
+/* v1.0.124 (Chua): rail a bit smaller, dish cards compact — photo,
    code+name, price, stepper only; introduction hidden until tap opens
    the detail sheet (「介绍食物的可以隐藏起来，点进去顾客就可以看得到」) */
 #menuList .card .bd{padding:6px 7px 7px}
@@ -928,6 +928,24 @@ body.dev-phone .coChange{font-size:15px;margin-top:6px}
 #menuList .catHead:first-child{margin-top:8px}
 @media(max-width:359px){#view-menu .chips.catRail{flex-basis:58px;width:58px}#menuList .grid{grid-template-columns:1fr}}
 @media(min-width:640px){#view-menu .chips.catRail{flex-basis:92px;width:92px}#view-menu .catRail .chip{font-size:13px;min-height:46px}}
+/* v1.0.124 (Chua): detail photo+text much smaller — options get the
+   space (「照片与文字可以再缩小吗？选择那边多小的范围呀？已经占据了3/4」) */
+.sheet.guestSheet{max-height:96dvh}
+.sheetHead.detailHead{padding:8px 10px 7px}
+.sheetHead.detailHead img.detailPhoto{width:100%;height:min(23dvh,160px);aspect-ratio:auto;object-fit:cover;border-radius:12px}
+.detailTitleRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.detailTitleRow .detailName{font-size:16px;font-weight:900;line-height:1.25;min-width:0}
+.detailMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.detailIntro{font-size:11.5px;line-height:1.4;color:#475569;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detailTags{font-size:11px;color:#0B57D0;font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.howToOrder{font-size:11px;line-height:1.45;color:#9d174d;background:#fff7fa;border:1px solid #f9a8c9;border-radius:9px;padding:5px 8px;margin-top:5px}
+.sheetBody.guestBody{padding:8px 10px;flex:1;min-height:0}
+.sheetBody.guestBody .optGroup{margin-bottom:9px}
+.sheetBody.guestBody .optGroupT{font-size:13px;margin-bottom:5px}
+.sheetBody.guestBody .optChips{gap:6px}
+.sheetBody.guestBody .optChip{padding:8px 12px;font-size:13px;min-height:38px}
+.guestFoot{flex-shrink:0;border-top:1px solid #e5e7eb}
+@media(max-height:700px){.sheetHead.detailHead img.detailPhoto{height:min(18dvh,120px)}}
 </style></head><body><div class="shell">
 <header><div class="hrow">
 <div class="brand"><img class="logo" src="img/taimei-logo.png" alt="Taimei &amp; MY">
@@ -1422,7 +1440,7 @@ h+=`<div class="soGroupT">${T("菜品售完","Dishes","Hidangan","உணவு�
 h+=`<div class="soGrid">`+sorted().map(d=>{const so=isDishSoldOut(d.id);return `<button class="soRow${so?" soldout":""}" role="switch" aria-checked="${so}" onclick="toggleDishSoldOut('${d.id}')"><span class="tx">${codeTagHtml(d)} ${esc(nameOf(d))}<span class="ds">${esc(d.en)} · ${L(d.cat,CAT_EN[d.cat])} · ${so?L("已售完","Sold out"):T("可下单","Available","Boleh dipesan","கிடைக்கிறது")}</span></span><span class="soState">${so?L("售完","Sold out"):L("有货","In stock")}</span><span class="switch${so?" on":""}"></span></button>`}).join("")+`</div>`;
 h+=`<div class="soGroupT">${T("选项售完（口味粉 / 加料等，按选项值全店生效）","Options (flavour powder / add-ons etc., per option value, applies everywhere)","Pilihan (serbuk perisa / tambahan dll., ikut nilai pilihan, terpakai di mana-mana)","விருப்பங்கள் (சுவை பொடி / கூடுதல் போன்றவை, விருப்ப மதிப்பின்படி, எங்கும் பொருந்தும்)")}</div>`;
 h+=Object.keys(OPT_GROUPS).map(g=>{const grp=OPT_GROUPS[g];const choices=grp.choices.filter(c=>!NO_SOLDOUT_OPTS.includes(c[0]));if(!choices.length)return "";
-return `<div class="soGroupT" style="color:#475569">${esc(L(grp.zh,grp.en))} <small style="color:#94a3b8">${esc(lang==="en"?grp.zh:grp.en)}</small></div><div class="soChips">${choices.map(([zh,en])=>{const so=isOptSoldOut(g,zh);return `<button class="soChip${so?" on":""}" role="switch" aria-checked="${so}" onclick="toggleOptSoldOut('${g}','${zh}')">${esc(L(zh,en))}${so?" · "+L("已售完","Sold out"):" · "+L("有货","In stock")}<small>${esc(lang==="en"?zh:en)}</small></button>`}).join("")}</div>`}).join("");
+return `<div class="soGroupT" style="color:#475569">${esc(L(grp.zh,grp.en))} <small style="color:#94a3b8">${esc(lang==="en"?grp.zh:grp.en)}</small></div><div class="soChips">${choices.map(([zh,en])=>{const so=isOptSoldOut(g,zh);return `<button class="soChip${so?" on":""}" role="switch" aria-checked="${so}" onclick="toggleOptSoldOut('${g}','${zh}')">${esc(L(zh,en))}${so?" · "+L("已售完","Sold out"):" · "+L("有货","In stock")}</button>`}).join("")}</div>`}).join("");
 return h+"</div>"}
 function renderSoldOutPage(){if(isGuestMode())return;document.getElementById("soldoutList").innerHTML=soldOutHtml()}
 function soldOutSettingsHtml(){const dn=soldOut.dishes.length,on=soldOut.opts.length;return collapseRow("🚫",L("售完管理","Sold-Out Management"),T(dn+" 道菜售完 · "+on+" 个选项售完 · 点开管理",dn+" dish(es) · "+on+" option(s) sold out · tap to manage",dn+" hidangan · "+on+" pilihan habis · ketik untuk urus",dn+" உணவுகள் · "+on+" விருப்பங்கள் தீர்ந்தன · நிர்வகிக்க தட்டவும்"),"soldout")+(settingsOpen.soldout?`<div class="collapseBody">${soldOutHtml(true)}</div>`:"")}
@@ -1464,14 +1482,14 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
  +HISTORY_ENTRIES.map(e=>`<div class="histItem"><div class="histDate">${esc(e.date)}</div><div class="histTitle">${esc(e.title)}</div><div class="histStory">${esc(e.story)}</div></div>`).join("")
  +`</div>`}
 function legalHtml(){const d=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
-return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.123</div></div></div>`
+return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.124</div></div></div>`
 +d(L("隐私政策","Privacy Policy"),L("本应用只保存点单所需资料：桌号/取餐方式、菜品、选项、备注、订单状态、售完与价钱设置。资料保存在本机，并同步到云端订单系统供厨房与柜台处理订单。我们不出售个人资料。请勿在备注填写身份证、银行卡等敏感资料。","This app stores only ordering data: table/pickup, dishes, options, notes, order status, sold-out and price settings, on this device and synced to the cloud order system for kitchen and counter use. We do not sell personal data. Do not put ID or bank card details in notes."))
 +d(L("服务条款","Terms of Service"),L("使用本应用即表示同意：下单前请核对菜品、选项、桌号与金额；订单送出后如需更改或取消，请直接联系门店工作人员。菜单图片仅供参考，实际出品以门店为准。内部 SOP 内容只供内部使用，未经许可不得外传。","By using this app you agree to check dishes, options, table and total before ordering; to change or cancel a sent order, contact store staff. Photos are for reference only. Internal SOP content is for internal use and must not be shared without permission."))
 +d(L("免责声明","Disclaimer"),L("本应用按现状提供。价钱、售完状态、做法与菜谱可能与门店实际有出入，其中参考做法/参考配比待正式 SOP 确认，不应当作正式标准。因网络、设备或第三方服务中断造成的订单延误、重复或遗失，工作室不承担由此产生的损失；有疑问请以门店现场确认为准。所有餐点不含猪肉及猪油的标示以门店公布为准，过敏人士请先向工作人员确认成分。","Provided as-is. Prices, sold-out status, methods and recipes may differ from the store; reference methods await official SOP confirmation. The studio is not liable for loss from network, device or third-party interruption; confirm with the store. Allergy sufferers should confirm ingredients with staff."))
@@ -1519,7 +1537,7 @@ function settingsGroupBody(k){const pc=Object.keys(prices).length,ec=Object.keys
  `<button class="setRow" id="musicToggleBtn" role="switch" aria-checked="${musicPlaying}" onclick="toggleMusic()"><span class="ic">🎵</span><span class="tx">${L("主题曲","Theme Song")}<span class="ds">${musicPlaying?L("播放中（循环）","Playing (loop)"):L("点播放才开始","Tap to play")}</span></span><span class="switch${musicPlaying?" on":""}"></span></button>`+
  setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()")+
  setRow("🔑",L("更换进入密码","Change Entry Password"),L("重新设定打密码进来的密码","Set a new entry password"),"gateChangePw()")+
- setRow("🔄",L("检查更新","Check for Updates"),"v1.0.123","checkUpdate(true)")+aboutSettingsHtml()+
+ setRow("🔄",L("检查更新","Check for Updates"),"v1.0.124","checkUpdate(true)")+aboutSettingsHtml()+
  setRow("🧾",L("清空订单","Clear Order"),cartTotal()?cartTotal()+" 件":L("现在是空的","Empty now"),"settingsClearCart()",true)+
  setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true)+
  setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 道菜改过":L("全部是默认价","All default"),"settingsRestorePrices()",true)+
@@ -1667,13 +1685,12 @@ const recEgg=eggRecommend(id);
 const hint=g==="eggAddon"?`<div class="optHint">${esc(recEgg==="卤蛋"?T("⭐ 推荐卤蛋，卤香入味，配这道最搭","⭐ Braised egg recommended — savoury and best with this dish","⭐ Telur rebus kicap disyorkan — paling sedap dengan hidangan ini","⭐ பிரேஸ்டு முட்டை பரிந்துரை — இந்த உணவுடன் சிறந்தது"):recEgg==="煎鸡蛋"?T("⭐ 推荐煎鸡蛋，焦边流心，配这道最香","⭐ Fried egg recommended — crispy edges, runny yolk, best with this dish","⭐ Telur goreng disyorkan — tepi rangup, kuning cair, paling sedap","⭐ வறுத்த முட்டை பரிந்துரை — மொறுமொறுப்பான விளிம்பு, சிறந்தது"):id==="spicynoodles"?T("⭐ 推荐温泉蛋，蛋黄流心拌面最香","⭐ Onsen egg recommended — runny yolk tossed through the noodles is best","⭐ Telur onsen disyorkan — kuning telur cair gaul mi paling sedap","⭐ ஆன்சென் முட்டை பரிந்துரை — மஞ்சள் கரு நூடுல்ஸுடன் கலந்தால் சிறந்தது"):T("⭐ 推荐温泉蛋，蛋黄流心拌饭拌面都最香","⭐ Onsen egg recommended — runny yolk is best with rice or noodles","⭐ Telur onsen disyorkan — kuning telur cair paling sedap dengan nasi atau mi","⭐ ஆன்சென் முட்டை பரிந்துரை — சாதம் அல்லது நூடுல்ஸுடன் சிறந்தது"))}</div>`:"";
 return `<div class="optGroup"><div class="optGroupT">${esc(L(grp.zh,grp.en))} <small>${g==="iceCream"?T("大杯 RM10.90 · 小杯 RM9.90 · 加冰淇淋 +RM3.00","Large RM10.90 · Small RM9.90 · Ice cream +RM3.00","Besar RM10.90 · Kecil RM9.90 · Aiskrim +RM3.00","பெரியது RM10.90 · சிறியது RM9.90 · ஐஸ்கிரீம் +RM3.00"):g==="serveTiming"?T("冰的甜品：现在吃，还是饭后才上 · 默认现在上","Iced dessert: serve now or after the meal · default serve now","Pencuci mulut ais: hidang sekarang atau selepas makan · lalai sekarang","ஐஸ் இனிப்பு: இப்போது அல்லது சாப்பாட்டிற்குப் பிறகு · இயல்பு இப்போது"):g==="drinkAddon"?T("已包含在价钱里 · 选一个或不加","Included in price · pick one or none","Termasuk dalam harga · pilih satu atau tiada","விலையில் சேர்க்கப்பட்டது · ஒன்று அல்லது வேண்டாம்"):grp.multi?L("可多选 · 不选也可以","Multi-select · optional"):L("选一个","Pick one")}</small></div>${hint}
 <div class="optChips">${choicesFor(id,g).map(([zh,en,pr])=>{const on=(sel[g]||[]).includes(zh);const so=isOptSoldOut(g,zh);
-const pr2=g==="drinkExtra"?(((sel.size||[]).includes("小杯"))?2:3):pr;return `<button class="optChip${on?" on":""}${so?" soldout":""}" ${so&&!on?"disabled":""} onclick="${fn}('${g}','${zh}')">${esc(L(zh,en))}${(g==="eggAddon"&&zh===recEgg)||(id==="brownsugar"&&g==="drinkAddon"&&zh==="珍珠")?`<span class="recBadge">⭐${esc(T("推荐","Recommended","Disyorkan","பரிந்துரை"))}</span>`:""}${pr2?" +RM"+pr2.toFixed(2):""}${so?" · "+L("已售完","Sold Out"):""}<small>${esc(lang==="en"?zh:en)}</small></button>`}).join("")}</div></div>`}).join("")}
+const pr2=g==="drinkExtra"?(((sel.size||[]).includes("小杯"))?2:3):pr;return `<button class="optChip${on?" on":""}${so?" soldout":""}" ${so&&!on?"disabled":""} onclick="${fn}('${g}','${zh}')">${esc(L(zh,en))}${(g==="eggAddon"&&zh===recEgg)||(id==="brownsugar"&&g==="drinkAddon"&&zh==="珍珠")?`<span class="recBadge">⭐${esc(T("推荐","Recommended","Disyorkan","பரிந்துரை"))}</span>`:""}${pr2?" +RM"+pr2.toFixed(2):""}${so?" · "+L("已售完","Sold Out"):""}</button>`}).join("")}</div></div>`}).join("")}
 function renderOptions(){const d=dish(optDishId);if(!d)return;const unit=unitPriceOf(d.id,selectedOpts(d.id,optSel));const block=soldOutBlock(d.id,optSel);
 const groups=optGroupsHtml(d.id,optSel,"toggleOpt");
 document.getElementById("optSheet").innerHTML=`
 <div class="optHead">${d.img?`<img src="${d.img}">`:`<div class="noimg" style="width:56px;height:44px;font-size:22px;border-radius:10px;flex-shrink:0">${d.emoji}</div>`}
-<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">${codeTagHtml(d)} ${esc(nameOf(d))}${spiceHtml(d)}</div><div class="en">${esc(d.en)}</div>
-<span class="price">${unit===null?priceText(d.id):"RM "+unit.toFixed(2)}</span></div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">${codeTagHtml(d)} ${esc(nameOf(d))}${spiceHtml(d)}</div><span class="price">${unit===null?priceText(d.id):"RM "+unit.toFixed(2)}</span></div>
 <button class="iconBtn" style="background:#f1f5f9;color:#475569;border-radius:999px" onclick="closeOptions()">✕</button></div>
 <div class="optBody"><div style="font-size:12px;color:#64748b;margin-bottom:12px">${L("选好再加入，选不同的会分开一行。","Choose first; different choices become separate lines.")}</div>${groups}</div>
 <div class="optFoot"><div class="optQty"><button onclick="optQtyChange(-1)">−</button><b>${optQty}</b><button class="plus" onclick="optQtyChange(1)">+</button></div>
@@ -2430,7 +2447,7 @@ if(cat==="台式茶饮")h+=`<p style="font-weight:700;color:#0B57D0;font-size:12
 if(!h)h=`<div class="empty">${L("找不到这道菜","No dish found")}</div>`;
 }
 document.getElementById("menuList").innerHTML=h;
-document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.123`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
+document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.124`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
 }
 /* queue */
 function renderQueueMeta(){renderBadges()}
@@ -4638,26 +4655,25 @@ const line=addLine(d.id,opts,n);if(!line)return;closeModal();
 toast(L("已加入订单：","Added to order: ")+nameOf(d)+(optsText(opts)?"（"+optsText(opts)+"）":"")+" × "+line.qty);
 refreshCartViews()}
 function howToOrderHtml(d){const gs=optionsFor(d.id);const names=gs.map(g=>L(OPT_GROUPS[g].zh,OPT_GROUPS[g].en)).join(" · ");
-const step1=gs.length?T("先选："+names,"Choose: "+names,"Pilih: "+names,"தேர்வு செய்யவும்: "+names):T("这道菜不用选选项","No options to choose for this dish","Tiada pilihan untuk hidangan ini","இந்த உணவுக்கு தேர்வுகள் இல்லை");
-const serve=gs.includes("serveTiming")?T("；甜品可以选现在上或饭后上","; desserts can be served now or after your meal","; pencuci mulut boleh dihidang sekarang atau selepas makan","; இனிப்பை இப்போதே அல்லது உணவுக்குப் பிறகு பரிமாறலாம்"):"";
-return `<div class="howToOrder" style="background:#fff7fa;border:1px solid #f9a8c9;border-radius:11px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.6;color:#9d174d"><b>👉 ${T("怎样点餐","How to order","Cara memesan","எப்படி ஆர்டர் செய்வது")}</b><br>1. ${esc(step1)}${esc(serve)}<br>2. ${T("选数量（− / +）","Pick quantity (− / +)","Pilih kuantiti (− / +)","அளவைத் தேர்வு செய்யவும் (− / +)")}<br>3. ${T("点「加入订单」，选好全部菜再确认下单","Tap \u201cAdd to Order\u201d; confirm when you have picked everything","Tekan \u201cTambah ke Pesanan\u201d; sahkan selepas memilih semua","\u201cஆர்டரில் சேர்\u201d என்பதைத் தட்டவும்; எல்லாம் தேர்வு செய்த பிறகு உறுதிப்படுத்தவும்")}</div>`}
+const step1=gs.length?names:T("不用选选项","No options","Tiada pilihan","தேர்வு இல்லை");
+const serve=gs.includes("serveTiming")?T("（甜品可选现在上/饭后上）"," (dessert: serve now or after meal)"," (pencuci mulut: sekarang atau selepas makan)"," (இனிப்பு: இப்போது அல்லது சாப்பாட்டிற்குப் பிறகு)"):"";
+return `<div class="howToOrder">👉 <b>${T("怎样点餐","How to order","Cara memesan","எப்படி ஆர்டர் செய்வது")}</b>：${esc(step1)}${esc(serve)} → ${T("选数量","quantity","kuantiti","அளவு")} → ${T("加入订单","Add to Order","Tambah ke Pesanan","ஆர்டரில் சேர்")}</div>`}
 function renderGuestSheet(){const d=curDish;if(!d)return;
 const groups=optGroupsHtml(d.id,guestSel,"toggleGuestOpt");
 const unit=unitPriceOf(d.id,selectedOpts(d.id,guestSel));const block=soldOutBlock(d.id,guestSel);const total=unit!==null?" · RM "+(unit*guestQty).toFixed(2):"";
+document.getElementById("sheet").className="sheet guestSheet";
 document.getElementById("sheet").innerHTML=`
-<div class="sheetHead">${d.img?`<img src="${d.img}">`:`<div class="noimg" style="height:110px;border-radius:12px">${d.emoji}</div>`}
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:10px">
-<div><span class="pill">${L(d.cat,CAT_EN[d.cat])}</span> ${codeTagHtml(d)}<div style="font-size:16px;font-weight:900;margin-top:4px">${esc(nameOf(d))}${spiceHtml(d)}</div>
-<div class="intro" style="font-size:12px">${esc(introOf(d))}</div>
-${d.tags?`<div class="tags">${esc(tagOf(d))}</div>`:""}
-${optionsFor(d.id).length?`<div class="optLine">${L("点 + 选：","Tap + to choose: ")}${optionsFor(d.id).map(g=>L(OPT_GROUPS[g].zh,OPT_GROUPS[g].en)).join(" · ")}</div>`:""}
-${howToOrderHtml(d)}
-<span class="price">${unit===null?priceText(d.id):"RM "+unit.toFixed(2)}</span>${isDishSoldOut(d.id)?` <span class="soldTag">${L("已售完","Sold Out")}</span>`:""}</div>
-<button class="iconBtn" style="background:#f1f5f9;color:#475569;border-radius:999px" onclick="closeModal()">✕</button></div></div>
-<div class="sheetBody">${groups}
-<div class="optFoot" style="border:1px solid #e5e7eb;border-radius:14px">
+<div class="sheetHead detailHead">${d.img?`<img class="detailPhoto" src="${d.img}">`:`<div class="noimg detailPhoto" style="height:min(18dvh,110px);border-radius:12px">${d.emoji}</div>`}
+<div class="detailTitleRow"><div class="detailName">${codeTagHtml(d)} ${esc(nameOf(d))}${spiceHtml(d)}</div>
+<button class="iconBtn" style="background:#f1f5f9;color:#475569;border-radius:999px;flex-shrink:0" onclick="closeModal()">✕</button></div>
+<div class="detailMeta"><span class="pill">${L(d.cat,CAT_EN[d.cat])}</span><span class="price">${unit===null?priceText(d.id):"RM "+unit.toFixed(2)}</span>${isDishSoldOut(d.id)?`<span class="soldTag">${L("已售完","Sold Out")}</span>`:""}${optionsFor(d.id).length?`<span class="optLine" style="margin-top:0">${L("点 + 选：","Tap + to choose: ")}${optionsFor(d.id).map(g=>L(OPT_GROUPS[g].zh,OPT_GROUPS[g].en)).join(" · ")}</span>`:""}</div>
+<div class="intro detailIntro">${esc(introOf(d))}</div>
+${d.tags?`<div class="tags detailTags">${esc(tagOf(d))}</div>`:""}
+${howToOrderHtml(d)}</div>
+<div class="sheetBody guestBody">${groups}</div>
+<div class="optFoot guestFoot">
 <div class="optQty"><button onclick="guestQtyChange(-1)">−</button><b>${guestQty}</b><button class="plus" onclick="guestQtyChange(1)">+</button></div>
-<button class="optAdd" ${block?"disabled":""} onclick="confirmGuestAdd()">${block?esc(block)+" · ":""}${L("加入订单","Add to Order")} × ${guestQty}${total}</button></div></div>`;
+<button class="optAdd" ${block?"disabled":""} onclick="confirmGuestAdd()">${block?esc(block)+" · ":""}${L("加入订单","Add to Order")} × ${guestQty}${total}</button></div>`;
 }
 function closeModal(){document.getElementById("modal").style.display="none";stopTimer()}
 function renderSheet(){if(sheetMode!=="sop"){renderGuestSheet();return}const d=curDish;const c=contentOf(d,curTab2);
@@ -4670,6 +4686,7 @@ if(c.main.length)body+=`<div class="src">${L("临时记录（待正式SOP确认�
 if(c.ref.length)body+=`<div class="src">${L("参考"+(curTab2==="steps"?"做法":"配比")+"（待正式SOP确认，不要当正式标准）","Reference "+(curTab2==="steps"?"method":"recipe")+" (pending official SOP, not a formal standard)")}</div><ol>${c.ref.map(x=>`<li>${esc(lang==="tw"?toTW(x):x)}</li>`).join("")}</ol>`;
 if(!body)body=`<div class="empty">${curTab2==="steps"?L("做法待填","Method to be filled"):L("菜谱待填","Recipe to be filled")}</div>`;
 }
+document.getElementById("sheet").className="sheet";
 document.getElementById("sheet").innerHTML=`
 <div class="sheetHead">${d.img?`<img src="${d.img}">`:`<div class="noimg" style="height:110px;border-radius:12px">${d.emoji}</div>`}
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:10px">
@@ -5835,7 +5852,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.123';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.124';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
