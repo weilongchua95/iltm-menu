@@ -1446,14 +1446,14 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
  +HISTORY_ENTRIES.map(e=>`<div class="histItem"><div class="histDate">${esc(e.date)}</div><div class="histTitle">${esc(e.title)}</div><div class="histStory">${esc(e.story)}</div></div>`).join("")
  +`</div>`}
 function legalHtml(){const d=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
-return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.118</div></div></div>`
+return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.119</div></div></div>`
 +d(L("隐私政策","Privacy Policy"),L("本应用只保存点单所需资料：桌号/取餐方式、菜品、选项、备注、订单状态、售完与价钱设置。资料保存在本机，并同步到云端订单系统供厨房与柜台处理订单。我们不出售个人资料。请勿在备注填写身份证、银行卡等敏感资料。","This app stores only ordering data: table/pickup, dishes, options, notes, order status, sold-out and price settings, on this device and synced to the cloud order system for kitchen and counter use. We do not sell personal data. Do not put ID or bank card details in notes."))
 +d(L("服务条款","Terms of Service"),L("使用本应用即表示同意：下单前请核对菜品、选项、桌号与金额；订单送出后如需更改或取消，请直接联系门店工作人员。菜单图片仅供参考，实际出品以门店为准。内部 SOP 内容只供内部使用，未经许可不得外传。","By using this app you agree to check dishes, options, table and total before ordering; to change or cancel a sent order, contact store staff. Photos are for reference only. Internal SOP content is for internal use and must not be shared without permission."))
 +d(L("免责声明","Disclaimer"),L("本应用按现状提供。价钱、售完状态、做法与菜谱可能与门店实际有出入，其中参考做法/参考配比待正式 SOP 确认，不应当作正式标准。因网络、设备或第三方服务中断造成的订单延误、重复或遗失，工作室不承担由此产生的损失；有疑问请以门店现场确认为准。所有餐点不含猪肉及猪油的标示以门店公布为准，过敏人士请先向工作人员确认成分。","Provided as-is. Prices, sold-out status, methods and recipes may differ from the store; reference methods await official SOP confirmation. The studio is not liable for loss from network, device or third-party interruption; confirm with the store. Allergy sufferers should confirm ingredients with staff."))
@@ -1501,7 +1501,7 @@ function settingsGroupBody(k){const pc=Object.keys(prices).length,ec=Object.keys
  `<button class="setRow" id="musicToggleBtn" role="switch" aria-checked="${musicPlaying}" onclick="toggleMusic()"><span class="ic">🎵</span><span class="tx">${L("主题曲","Theme Song")}<span class="ds">${musicPlaying?L("播放中（循环）","Playing (loop)"):L("点播放才开始","Tap to play")}</span></span><span class="switch${musicPlaying?" on":""}"></span></button>`+
  setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()")+
  setRow("🔑",L("更换进入密码","Change Entry Password"),L("重新设定打密码进来的密码","Set a new entry password"),"gateChangePw()")+
- setRow("🔄",L("检查更新","Check for Updates"),"v1.0.118","checkUpdate(true)")+aboutSettingsHtml()+
+ setRow("🔄",L("检查更新","Check for Updates"),"v1.0.119","checkUpdate(true)")+aboutSettingsHtml()+
  setRow("🧾",L("清空订单","Clear Order"),cartTotal()?cartTotal()+" 件":L("现在是空的","Empty now"),"settingsClearCart()",true)+
  setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true)+
  setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 道菜改过":L("全部是默认价","All default"),"settingsRestorePrices()",true)+
@@ -1686,14 +1686,16 @@ const GUEST_TABS=["menu","order","success"]
 /* v1.0.98 QR onboarding: 是否会员 -> phone lookup/register -> language -> menu.
    Phone is identification only (no password); masked in UI. Identity is
    session-scoped with the guest token, so table/takeaway privacy is kept. */
-let guestIdentity=null,guestOnboardStep="ask",guestPendingMember=null,guestPhoneDraft="",guestBusy=false;
+let guestIdentity=null,guestOnboardStep="ask",guestPendingMember=null,guestPhoneDraft="",guestNameDraft="",guestBusy=false;
 try{guestIdentity=JSON.parse(sessionStorage.getItem("iltm-guest-identity")||"null")}catch(e){}
 function normalizePhone(v){let d=String(v||"").replace(/\D/g,"");
- /* v1.0.117: same member may type 012..., +60 12... or 0060 12...;
-    canonicalise Malaysian numbers so yesterday's record is found today. */
- if(d.startsWith("0060"))d=d.slice(2);
+ /* v1.0.117/119: same member may type 012..., +60 12..., 0060 12...,
+    12... (no leading 0), or Singapore 8-digit / +65 / 0065 forms;
+    canonicalise so yesterday's record is found today. */
+ if(d.startsWith("0060")||d.startsWith("0065"))d=d.slice(2);
  if(d.startsWith("60")&&d.length>=11&&d.length<=12)d="0"+d.slice(2);
- if(d.startsWith("65")&&d.length===10&&/[89]/.test(d[2]))d=d.slice(2);
+ else if(d.startsWith("65")&&d.length===10&&/[3689]/.test(d[2]))d=d.slice(2);
+ else if(d.startsWith("1")&&(d.length===9||d.length===10))d="0"+d;
  return d}
 function maskPhone(v){const d=normalizePhone(v);return d.length>4?"****"+d.slice(-4):"****"}
 function guestMemberCache(){try{const a=JSON.parse(localStorage.getItem("iltm-guest-members")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -1723,6 +1725,8 @@ function memberSanitize(m,existing,trusted){
   points=Math.max(0,points);spent=Math.max(es,spent);visits=Math.max(ev,visits);ordersCompleted=Math.max(eo,ordersCompleted);
   firstOrderDone=!!(firstOrderDone||existing.firstOrderDone)}
  return{phone:ph,name:name,points:points,
+  createdAt:Math.min(Number(m.createdAt)||Infinity,Number(existing&&existing.createdAt)||Infinity,Number(m.updatedAt)||Infinity)===Infinity?0:Math.min(Number(m.createdAt)||Infinity,Number(existing&&existing.createdAt)||Infinity,Number(m.updatedAt)||Infinity),
+  lastLoginAt:Math.max(Number(m.lastLoginAt)||0,Number(existing&&existing.lastLoginAt)||0),
   discountPct:Math.min(50,Math.max(0,Number(m.discountPct!==undefined?m.discountPct:(existing&&existing.discountPct))||0)),
   spent:spent,visits:visits,ordersCompleted:ordersCompleted,firstOrderDone:firstOrderDone,
   updatedAt:Math.max(0,Number(m.updatedAt)||0)}}
@@ -1759,16 +1763,16 @@ function guestOnboardHtml(){
  if(secChecking)return head+`<div class="guestClosedIcon">🛡️</div><div class="guestClosedTitle">${T("正在确认扫码开关…","Checking QR switch…","Menyemak suis QR…","QR சுவிட்ச் சரிபார்க்கிறது…")}</div><div class="guestNote" style="font-size:14px">${T("等一下，马上好。","One moment.","Sebentar.","ஒரு நிமிடம்.")}</div>`;
  if(guestOnboardStep==="phone")return head+`<div class="guestAsk">${T("会员登录","Member Login","Log Masuk Ahli","உறுப்பினர் உள்நுழைவு")}</div>
   <input class="guestInput" id="guestPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${T("输入电话号码","Enter phone number","Masukkan nombor telefon","தொலைபேசி எண்")}" value="${escAttr(guestPhoneDraft)}">
-  <button class="guestBig" ${guestBusy?"disabled":""} onclick="guestLookupPhone()">${guestBusy?T("查找中…","Searching…","Mencari…","தேடுகிறது…"):T("查找会员","Find Member","Cari Ahli","உறுப்பினரைத் தேடு")}</button>
+  <button class="guestBig" ${guestBusy?"disabled":""} onclick="guestLookupPhone()">${guestBusy?T("查找中…","Searching…","Mencari…","தேடுகிறது…"):T("登录 / 自动注册","Log In / Auto-Register","Log Masuk / Daftar Automatik","உள்நுழை / தானியங்கு பதிவு")}</button>
   <button class="guestBig ghost" onclick="guestOnboardStep='ask';renderGuestOnboarding()">${T("返回","Back","Kembali","பின்")}</button>
-  <div class="guestNote">${T("只用电话号码认会员，没有密码。请用自己的号码，不要用别人的号码。","Phone number identifies your membership only — there is no password. Please use your own number.","Nombor telefon hanya untuk kenal ahli, tiada kata laluan. Gunakan nombor sendiri.","தொலைபேசி எண் மட்டுமே அடையாளம், கடவுச்சொல் இல்லை. உங்கள் எண்ணைப் பயன்படுத்தவும்.")}</div>`;
+  <div class="guestNote">${T("直接打号码：有会员直接登录，没有会员自动注册新会员。只用电话号码认会员，没有密码，请用自己的号码。","Phone number identifies your membership only — there is no password. Please use your own number.","Nombor telefon hanya untuk kenal ahli, tiada kata laluan. Gunakan nombor sendiri.","தொலைபேசி எண் மட்டுமே அடையாளம், கடவுச்சொல் இல்லை. உங்கள் எண்ணைப் பயன்படுத்தவும்.")}</div>`;
  if(guestOnboardStep==="found"&&guestPendingMember){const m=guestPendingMember;return head+`<div class="guestAsk">${T("找到会员了","Member Found","Ahli Dijumpai","உறுப்பினர் கிடைத்தார்")}</div>
   <div class="guestFound"><b>👑 ${esc(m.name||T("会员","Member","Ahli","உறுப்பினர்"))}</b><div>${maskPhone(m.phone)} · ${Number(m.points)||0} ${T("积分","points","mata","புள்ளி")}</div></div>
   <button class="guestBig" onclick="guestConfirmMember()">${T("是我，进入选语言","Yes, choose language","Ya, pilih bahasa","ஆம், மொழி தேர்வு")}</button>
   <button class="guestBig ghost" onclick="guestOnboardStep='phone';renderGuestOnboarding()">${T("不是我，换号码","Not me, change number","Bukan saya","நான் இல்லை")}</button>`}
  if(guestOnboardStep==="register")return head+`<div class="guestAsk">${T("新会员注册","New Member","Ahli Baharu","புதிய உறுப்பினர்")}</div>
   <div class="gsub">${maskPhone(guestPhoneDraft)} · ${T("还没注册，填名字就可以","Not registered yet — just add your name","Belum daftar — isi nama","பதிவு இல்லை — பெயர் இடவும்")}</div>
-  <input class="guestInput" id="guestName" autocomplete="name" placeholder="${T("你的名字","Your name","Nama anda","உங்கள் பெயர்")}">
+  <input class="guestInput" id="guestName" autocomplete="name" value="${escAttr(guestNameDraft)}" placeholder="${T("你的名字","Your name","Nama anda","உங்கள் பெயர்")}">
   <button class="guestBig" ${guestBusy?"disabled":""} onclick="guestRegisterMember()">${T("注册并选语言","Register & Choose Language","Daftar & Pilih Bahasa","பதிவு & மொழி")}</button>
   <button class="guestBig ghost" onclick="guestOnboardStep='phone';renderGuestOnboarding()">${T("返回","Back","Kembali","பின்")}</button>`;
  if(guestOnboardStep==="lang")return head+`<div class="guestAsk">${guestIdentity&&guestIdentity.mode==="member"?"👑 "+esc(guestIdentity.name||"")+"<br>":""}${T("选择语言","Choose Language","Pilih Bahasa","மொழி தேர்வு")}</div>
@@ -1780,6 +1784,11 @@ function guestOnboardHtml(){
   <div class="guestNote">${T("会员点餐会显示名字，结账自动赚积分。","Members see their name and earn points at checkout.","Ahli nampak nama dan dapat mata semasa bayar.","உறுப்பினர் பெயர் தெரியும், புள்ளி கிடைக்கும்.")}</div>`}
 function renderGuestOnboarding(){
  const el=document.getElementById("guestOnboard");if(!el)return;
+ /* v1.0.119: cloud security polling re-renders this card; never wipe
+    a phone/name the guest is typing (that made lookup read an empty
+    box -> "电话号码太短" and his member was "not found"). */
+ const _ph=document.getElementById("guestPhone");if(_ph&&_ph.value)guestPhoneDraft=_ph.value;
+ const _nm=document.getElementById("guestName");if(_nm&&_nm.value)guestNameDraft=_nm.value;
  if(!isGuestMode()){el.className="";el.style.display="none";return}
  if(guestIdentity&&guestIdentity.done&&qrOpenState().open&&!secChecking){el.className="";el.style.display="none";return}
  el.className="show";el.style.display="flex";
@@ -1797,26 +1806,52 @@ async function initGuestOnboarding(){
  if(!r.ok&&!secCloudVerifiedAt){renderGuestOnboarding();return}
  renderGuestOnboarding()}
 function changeGuestAccount(){
- guestIdentity=null;guestPendingMember=null;guestPhoneDraft="";saveGuestIdentity();
+ guestIdentity=null;guestPendingMember=null;guestPhoneDraft="";guestNameDraft="";saveGuestIdentity();
  guestOnboardStep="ask";renderGuestOnboarding()}
 async function guestLookupPhone(){
+ /* v1.0.119: read the typed number FIRST — the cloud check below
+    re-renders the card and used to wipe the input before lookup. */
+ const inp=document.getElementById("guestPhone");if(inp&&inp.value.trim())guestPhoneDraft=inp.value.trim();
  const _r=await secFreshCheck();if(!_r.ok||!_r.state.open){renderGuestOnboarding();return}
- const inp=document.getElementById("guestPhone");guestPhoneDraft=inp?inp.value.trim():"";
  if(normalizePhone(guestPhoneDraft).length<8){toast(T("电话号码太短，请检查","Phone number too short","Nombor telefon terlalu pendek","எண் மிகக் குறுகியது"));return}
  if(!secPhoneLookupAllowed(guestPhoneDraft)){toast(T("查太多次了，请等一下再试","Too many tries — please wait a moment","Terlalu banyak cubaan — sila tunggu","பல முயற்சிகள் — சிறிது காத்திருக்கவும்"));return}
  guestBusy=true;renderGuestOnboarding();
  let cloudOk=true;
  try{if(typeof cloudFetchMembersWithStatus==="function"){const fr=await cloudFetchMembersWithStatus();cloudOk=!!fr.ok}
   else if(typeof cloudFetchMembers==="function")await cloudFetchMembers()}catch(e){cloudOk=false}
- guestBusy=false;
  const m=guestMemberLookup(guestPhoneDraft);
- if(m){guestPendingMember=m;guestOnboardStep="found"}
- else if(!cloudOk){guestPendingMember=null;guestOnboardStep="phone";
-  toast(T("云端暂时连不上，会员记录还没查到，请再点一次查找","Cloud is unreachable and membership was not checked yet — please tap Find again","Awan tidak dapat dicapai dan ahli belum disemak — tekan Cari sekali lagi","மேகம் இணையவில்லை; மீண்டும் தேடவும்"))}
- else{guestPendingMember=null;guestOnboardStep="register"}
- renderGuestOnboarding()}
+ if(m){guestBusy=false;guestPendingMember=m;guestOnboardStep="found";renderGuestOnboarding();return}
+ if(!cloudOk){guestBusy=false;guestPendingMember=null;guestOnboardStep="phone";
+  toast(T("云端暂时连不上，会员记录还没查到，请再点一次查找","Cloud is unreachable and membership was not checked yet — please tap Find again","Awan tidak dapat dicapai dan ahli belum disemak — tekan Cari sekali lagi","மேகம் இணையவில்லை; மீண்டும் தேடவும்"));
+  renderGuestOnboarding();return}
+ /* v1.0.119 (Chua): number not found -> auto-register a new member
+    right away, no name form, no dead end. Name stays optional. */
+ await guestAutoRegisterMember()}
+async function guestAutoRegisterMember(){
+ const phone=normalizePhone(guestPhoneDraft);
+ const existing=guestMemberLookup(phone);
+ if(existing){guestBusy=false;guestPendingMember=existing;guestOnboardStep="found";renderGuestOnboarding();return}
+ const _now=Date.now();const m={phone:phone,name:"",points:0,discountPct:0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:_now,updatedAt:_now};
+ mergeMembersIntoLocal([m]);
+ try{localStorage.setItem("iltm-member-pending",JSON.stringify(m))}catch(e){}
+ guestPendingMember=m;guestIdentity={mode:"member",phone:String(m.phone),name:"",points:0,discountPct:0,visits:0,ordersCompleted:0,firstOrderDone:false,done:false};
+ let pushed=false;
+ try{if(typeof cloudPushMembersNow==="function")pushed=await cloudPushMembersNow()}catch(e){}
+ if(pushed){try{localStorage.removeItem("iltm-member-pending")}catch(e){}}
+ else if(typeof cloudMembersPushSoon==="function")cloudMembersPushSoon();
+ guestBusy=false;
+ toast(T("已为你注册新会员","You are registered as a new member","Anda telah didaftar sebagai ahli baharu","புதிய உறுப்பினராகப் பதிவு செய்யப்பட்டது"));
+ guestPendingMember=guestMemberLookup(phone)||m;guestConfirmMember()}
 function guestConfirmMember(){
  if(!guestPendingMember)return;
+ /* v1.0.119: every member login leaves a record — stamp 最近登录
+    and persist to cloud members doc (number/注册日期/积分/订单). */
+ try{const _m=guestMemberLookup(guestPendingMember.phone);
+  if(_m){_m.lastLoginAt=Date.now();if(!_m.createdAt)_m.createdAt=_m.updatedAt||Date.now();
+   mergeMembersIntoLocal([_m]);
+   try{localStorage.setItem("iltm-member-pending",JSON.stringify(_m))}catch(e){}
+   if(typeof cloudPushMembersNow==="function")cloudPushMembersNow().then(ok=>{if(ok)try{localStorage.removeItem("iltm-member-pending")}catch(e){}}).catch(()=>{});
+   guestPendingMember=_m}}catch(e){}
  guestIdentity={mode:"member",phone:String(guestPendingMember.phone),name:String(guestPendingMember.name||""),points:Number(guestPendingMember.points)||0,discountPct:Number(guestPendingMember.discountPct)||0,visits:Number(guestPendingMember.visits)||0,ordersCompleted:Number(guestPendingMember.ordersCompleted)||0,firstOrderDone:!!guestPendingMember.firstOrderDone,done:false};
  saveGuestIdentity();guestOnboardStep="lang";renderGuestOnboarding()}
 async function guestRegisterMember(){
@@ -1825,9 +1860,9 @@ async function guestRegisterMember(){
  const existing=guestMemberLookup(guestPhoneDraft);
  if(existing){guestPendingMember=existing;guestOnboardStep="found";renderGuestOnboarding();
   toast(T("这个号码已经是会员，不能改名字","This number is already a member; the name cannot be changed here","Nombor ini sudah ahli; nama tidak boleh ditukar di sini","இந்த எண் ஏற்கனவே உறுப்பினர்; பெயரை மாற்ற முடியாது"));return}
- if(!name){toast(T("请填名字","Please enter your name","Sila isi nama","பெயர் இடவும்"));return}
+ /* v1.0.119: name optional — auto-register must not dead-end. */
  guestBusy=true;renderGuestOnboarding();
- const m={phone:normalizePhone(guestPhoneDraft),name:name,points:0,discountPct:0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,updatedAt:Date.now()};
+ const _now=Date.now();const m={phone:normalizePhone(guestPhoneDraft),name:name,points:0,discountPct:0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:_now,updatedAt:_now};
  mergeMembersIntoLocal([m]);
  try{localStorage.setItem("iltm-member-pending",JSON.stringify(m))}catch(e){}
  guestPendingMember=m;guestIdentity={mode:"member",phone:String(m.phone),name:String(m.name),points:0,discountPct:0,visits:0,ordersCompleted:0,firstOrderDone:false,done:false};
@@ -2330,7 +2365,7 @@ if(cat==="台式茶饮")h+=`<p style="font-weight:700;color:#0B57D0;font-size:12
 if(!h)h=`<div class="empty">${L("找不到这道菜","No dish found")}</div>`;
 }
 document.getElementById("menuList").innerHTML=h;
-document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.118`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
+document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.119`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
 }
 /* queue */
 function renderQueueMeta(){renderBadges()}
@@ -2748,7 +2783,7 @@ function memberFind(phone){phone=normalizePhone(phone);
 function memberAdd(phone,name,discountPct){
  phone=normalizePhone(phone);if(!phone)return null;
  let m=memberFind(phone);
- if(!m){m={phone:phone,name:String(name||""),points:0,discountPct:Number(discountPct)||0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,updatedAt:Date.now()};
+ if(!m){const _now=Date.now();m={phone:phone,name:String(name||""),points:0,discountPct:Number(discountPct)||0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:0,updatedAt:_now};
   sysData.members.push(m)}
  else{if(name)m.name=String(name);if(discountPct!==undefined)m.discountPct=Number(discountPct)||0;m.updatedAt=Math.max(Date.now(),(Number(m.updatedAt)||0)+1)}
  saveSysData();return m}
@@ -3297,8 +3332,10 @@ function renderSys(){
    <input id="mbDisc" type="number" placeholder="会员折扣 %（如 5）">
    <button onclick="memberAdd(sysVal('mbPhone'),sysVal('mbName'),sysVal('mbDisc'));renderSys()">＋ 加会员</button>
    <div class="sysHint">结账时填会员电话：自动会员折扣，付完赚积分（RM1=1分，100分抵 RM1）。</div></div>`+
-  sysData.members.map(m=>`<div class="sysRow"><span><b>${esc(m.name||"会员")} · ${esc(m.phone)}</b>
-   <small>${m.points} 分 · 折扣 ${m.discountPct||0}% · 来过 ${m.visits||0} 次 · 共消费 ${rm(m.spent||0)}</small></span></div>`).join("")}
+  `<div class="sysHint">👑 会员记录 ${sysData.members.length} 人（号码保存在云端，换手机也在）</div>`+
+  sysData.members.slice().sort((a,b)=>(b.lastLoginAt||b.updatedAt||0)-(a.lastLoginAt||a.updatedAt||0)).map(m=>`<div class="sysRow"><span><b>${esc(m.name||"会员")} · ${esc(m.phone)}</b>
+   <small>${m.points} 分 · 折扣 ${m.discountPct||0}% · 来过 ${m.visits||0} 次 · 订单 ${m.ordersCompleted||0} 单 · 共消费 ${rm(m.spent||0)}</small>
+   <small>注册 ${m.createdAt?new Date(m.createdAt).toLocaleDateString("zh-CN"):"—"} · 最近登录 ${m.lastLoginAt?new Date(m.lastLoginAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}):"—"}</small></span></div>`).join("")}
  else if(sysModule==="kds"){
   const orders=counterOrders();
   body=`<div class="sysHint">厨房大字显示：点按钮改状态，超过 15 分钟变红。</div><div class="kdsGrid">`+
@@ -4709,9 +4746,13 @@ async function cloudPushMembersNow(){
  if(typeof isGuestMode==="function"&&isGuestMode()){
   let remote=cur.list.slice();
   const mine=pendingMember()||(typeof guestIdentity!=="undefined"&&guestIdentity&&guestIdentity.mode==="member"?guestIdentity:null);
-  if(mine&&normalizePhone(mine.phone)&&!remote.some(m=>normalizePhone(m.phone)===normalizePhone(mine.phone))){
-   remote.push({phone:normalizePhone(mine.phone),name:secCleanRemark(mine.name,40),points:0,discountPct:0,
-    spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,updatedAt:Date.now()})}
+  if(mine&&normalizePhone(mine.phone)){
+   const _ex=remote.find(m=>normalizePhone(m.phone)===normalizePhone(mine.phone));
+   if(!_ex)remote.push({phone:normalizePhone(mine.phone),name:secCleanRemark(mine.name,40),points:0,discountPct:0,
+    spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,
+    createdAt:Number(mine.createdAt)||Date.now(),lastLoginAt:Number(mine.lastLoginAt)||Date.now(),updatedAt:Date.now()});
+   else{_ex.lastLoginAt=Math.max(Number(_ex.lastLoginAt)||0,Number(mine.lastLoginAt)||0);
+    if(!_ex.createdAt)_ex.createdAt=Number(mine.createdAt)||Number(_ex.updatedAt)||Date.now()}}
   const doc={fields:{kind:fsStr("iltm_members"),membersJson:fsStr(JSON.stringify(remote)),
    updatedAt:fsInt(Date.now()),updatedBy:fsStr(cloudDeviceId)}};
   const res=await cloudFetch("/"+CLOUD.state+"/members","PATCH",doc);
@@ -5674,7 +5715,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.118';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.119';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
