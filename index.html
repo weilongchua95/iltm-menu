@@ -1316,7 +1316,7 @@ const badges=[0,1,2].filter(v=>counts[v]).map(v=>unitStBadge(v)+(x.qty>1?" × "+
 return `<div class="qrow">${d.img?`<img src="${d.img}">`:`<div class="noimg" style="width:46px;height:46px;font-size:22px;border-radius:9px;flex-shrink:0">${d.emoji}</div>`}<div class="grow"><b>${codeTagHtml(d)} ${esc(nameOf(d))} × ${x.qty}</b><div class="en">${esc(d.en)}</div>${ot?`<div class="optLine">${esc(ot)}</div>`:""}${(x.dishNote||"").trim()?`<div class="qmeta">📝 ${esc(T("备注：","Note: ","Nota: ","குறிப்பு: ")+x.dishNote.trim())}</div>`:""}<span class="price">${unit===null?priceText(x.id):"RM "+(unit*x.qty).toFixed(2)}</span></div><div style="text-align:right">${badges}</div></div>`}).join("");
 return `<div class="panelCard"><div class="myOrderHead"><b style="font-size:15px;color:#0B57D0">🧾 ${T("已下单","Order placed","Pesanan telah dibuat","ஆர்டர் செய்யப்பட்டது")}${o.table?" · "+esc(o.table):""}${o.sessionNo?" · "+T("单号 ","No. ","No. ","எண் ")+esc(o.sessionNo):""}</b><span class="stBadge ${sum==="served"?"st2":sum==="cooking"?"st1":"st0"}">${esc(summaryLabel(sum))}</span></div>
 <div style="font-size:11px;color:#64748b;margin-top:3px">${T("厨房状态会自动更新，不用刷新。","Kitchen status updates automatically.","Status dapur dikemas kini automatik.","சமையலறை நிலை தானாகப் புதுப்பிக்கப்படும்.")}${o.note?" · 📝 "+esc(o.note):""}</div>${lines}
-${comboLineHtml(disc,0)}${(()=>{const md=o.memberDiscount!==undefined?{pct:Number(o.memberRate)||0,amount:Number(o.memberDiscount)||0,isNew:!!o.memberFirst}:guestMemberDiscount(Math.max(0,priced-disc));const tc=taxCalcFor(priced-disc-md.amount,o,true);return memberDiscountRowHtml(md)+chargeRowsHtml(tc,"margin-top:6px")+`<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px"><span style="font-weight:700;color:#475569">${L("合计金额","Total Amount")}</span><b style="color:#C8376D;font-size:15px">${unpriced&&!priced?"RM __.__":"RM "+tc.total.toFixed(2)}</b></div>`})()}</div>`}).join("")}
+${comboLineHtml(disc,0)}${(()=>{const md=o.memberDiscount!==undefined?{pct:Number(o.memberRate)||0,amount:Number(o.memberDiscount)||0,isNew:!!o.memberFirst,isBirthday:!!o.memberBirthday}:guestMemberDiscount(Math.max(0,priced-disc));const tc=taxCalcFor(priced-disc-md.amount,o,true);return memberDiscountRowHtml(md)+chargeRowsHtml(tc,"margin-top:6px")+`<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px"><span style="font-weight:700;color:#475569">${L("合计金额","Total Amount")}</span><b style="color:#C8376D;font-size:15px">${unpriced&&!priced?"RM __.__":"RM "+tc.total.toFixed(2)}</b></div>`})()}</div>`}).join("")}
 function renderMyOrders(){const el=document.getElementById("myOrders");if(el)el.innerHTML=myOrdersHtml()}
 function renderBadges(){const n=cartTotal()+(isGuestMode()?myPendingUnits():queuePending());const b=document.getElementById("totalBadge");b.textContent=n;b.style.display=n?"block":"none";
 if(document.getElementById("chooser").style.display==="block"&&!(typeof hmClosing!=="undefined"&&hmClosing))renderChooser()}
@@ -1446,7 +1446,7 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
@@ -1706,6 +1706,19 @@ function validBirthday(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||"")
 function maskPhone(v){const d=normalizePhone(v);return d.length>4?"****"+d.slice(-4):"****"}
 function guestMemberCache(){try{const a=JSON.parse(localStorage.getItem("iltm-guest-members")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function saveGuestMemberCache(list){try{localStorage.setItem("iltm-guest-members",JSON.stringify(list||[]))}catch(e){}}
+/* v1.0.121 member delete tombstones: deleting only locally would
+   resurrect from guest cache / cloud merge, so the deletion itself
+   is a record synced in the cloud members doc (deletedJson). A
+   member re-registering later (updatedAt newer than deletedAt)
+   clears the tombstone and is a fresh record. */
+function deletedMemberList(){try{const a=JSON.parse(localStorage.getItem("iltm-member-deleted")||"[]");return Array.isArray(a)?a.filter(x=>x&&normalizePhone(x.phone)):[]}catch(e){return[]}}
+function saveDeletedMemberList(list){try{localStorage.setItem("iltm-member-deleted",JSON.stringify(list||[]))}catch(e){}}
+function memberDeletedAt(phone){const ph=normalizePhone(phone);const t=deletedMemberList().find(x=>normalizePhone(x.phone)===ph);return t?Number(t.deletedAt)||0:0}
+function mergeDeletedMembers(list){const by={};deletedMemberList().concat(list||[]).forEach(x=>{if(!x)return;const ph=normalizePhone(x.phone);if(!ph)return;
+  const at=Number(x.deletedAt)||0;if(!by[ph]||at>by[ph].deletedAt)by[ph]={phone:ph,deletedAt:at}});
+ const out=Object.values(by);saveDeletedMemberList(out);return out}
+function clearMemberTombstone(phone){const ph=normalizePhone(phone);
+ saveDeletedMemberList(deletedMemberList().filter(x=>normalizePhone(x.phone)!==ph))}
 function memberSanitize(m,existing,trusted){
  if(!m)return null;const ph=normalizePhone(m.phone);if(!ph||ph.length<8||ph.length>15)return null;
  const name=secCleanRemark(String(m.name||(existing&&existing.name)||""),40);
@@ -1742,6 +1755,8 @@ function memberSanitize(m,existing,trusted){
   updatedAt:Math.max(0,Number(m.updatedAt)||0)}}
 function mergeMembersIntoLocal(list){
  const by={};const add=(m,trusted)=>{if(!m)return;const ph=normalizePhone(m.phone);if(!ph)return;
+  const _del=memberDeletedAt(ph);
+  if(_del){if((Number(m.updatedAt)||0)<=_del)return;clearMemberTombstone(ph)}
   const cur=by[ph];
   if(cur&&!trusted&&(Number(m.updatedAt)||0)<(Number(cur.updatedAt)||0))return;
   const clean=memberSanitize(m,cur,trusted);if(clean)by[ph]=clean};
@@ -1749,6 +1764,14 @@ function mergeMembersIntoLocal(list){
  if(typeof sysData!=="undefined"&&Array.isArray(sysData.members))sysData.members.forEach(m=>add(m,!(typeof isGuestMode==="function"&&isGuestMode())));
  (list||[]).forEach(m=>add(m,false));
  const merged=Object.values(by);saveGuestMemberCache(merged);
+ try{const _pend=JSON.parse(localStorage.getItem("iltm-member-pending")||"null");
+  if(_pend&&memberDeletedAt(_pend.phone)&&(Number(_pend.updatedAt)||0)<=memberDeletedAt(_pend.phone))localStorage.removeItem("iltm-member-pending")}catch(e){}
+ if(typeof guestIdentity!=="undefined"&&guestIdentity&&guestIdentity.mode==="member"&&
+   memberDeletedAt(guestIdentity.phone)&&!merged.some(m=>normalizePhone(m.phone)===normalizePhone(guestIdentity.phone))){
+  guestIdentity=null;guestPendingMember=null;guestOnboardStep="ask";
+  try{sessionStorage.removeItem("iltm-guest-identity")}catch(e){}
+  if(typeof renderGuestMemberBar==="function")renderGuestMemberBar();
+  if(typeof renderGuestOnboarding==="function")renderGuestOnboarding()}
  if(typeof sysData!=="undefined"){sysData.members=merged;try{localStorage.setItem("iltm-sys-data",JSON.stringify(sysData))}catch(e){}}
  return merged}
 function guestMemberLookup(phone,list){
@@ -1762,7 +1785,7 @@ function renderGuestMemberBar(){
  if(!isGuestMode()||!guestIdentity){el.style.display="none";el.innerHTML="";return}
  el.style.display="flex";
  const who=guestIdentity.mode==="member"
-  ?"👑 "+esc(guestIdentity.name||T("会员","Member","Ahli","உறுப்பினர்"))+" · "+(Number(guestIdentity.points)||0)+" "+T("分","pts","mata","புள்ளி")+" · "+maskPhone(guestIdentity.phone)+(typeof memberRateFor==="function"&&memberRateFor(guestCurrentMember())?" · 👑"+pctText(memberRateFor(guestCurrentMember())):"")
+  ?"👑 "+esc(guestIdentity.name||T("会员","Member","Ahli","உறுப்பினர்"))+" · "+(Number(guestIdentity.points)||0)+" "+T("分","pts","mata","புள்ளி")+" · "+maskPhone(guestIdentity.phone) +(typeof memberRateFor==="function"&&memberRateFor(guestCurrentMember())?" · "+(typeof memberRateInfo==="function"&&memberRateInfo(guestCurrentMember()).isBirthday?"🎂生日折扣":"👑")+pctText(memberRateFor(guestCurrentMember())):"")
   :"👤 "+T("游客点餐","Guest","Tetamu","விருந்தினர்");
  el.innerHTML=`<span>${who}</span><button onclick="changeGuestAccount()">${T("换账号 / 退出","Change / Log out","Tukar / Keluar","மாற்று / வெளியேறு")}</button>`}
 function guestOnboardHtml(){
@@ -1782,11 +1805,11 @@ function guestOnboardHtml(){
   <button class="guestBig ghost" onclick="guestOnboardStep='phone';renderGuestOnboarding()">${T("不是我，换号码","Not me, change number","Bukan saya","நான் இல்லை")}</button>`}
  if(guestOnboardStep==="register"){const _t=new Date(),_today=_t.getFullYear()+"-"+String(_t.getMonth()+1).padStart(2,"0")+"-"+String(_t.getDate()).padStart(2,"0");
   return head+`<div class="guestAsk">${T("新会员注册","New Member Registration","Pendaftaran Ahli Baharu","புதிய உறுப்பினர் பதிவு")}</div>
-  <div class="gsub">${T("你是新户口","You are a new account","Anda akaun baharu","நீங்கள் புதிய கணக்கு")} · ${maskPhone(guestPhoneDraft)}<br>${T("请填名字和生日","Please enter your name and birthday","Sila isi nama dan tarikh lahir","பெயர் மற்றும் பிறந்த தேதியை இடவும்")}</div>
+  <div class="gsub">${T("你是新会员","You are a new member","Anda ahli baharu","நீங்கள் புதிய உறுப்பினர்")} · ${maskPhone(guestPhoneDraft)}<br>${T("你还没有会员，要创造会员才可以。请填名字和生日，生日当天送15%折扣。","You are not a member yet — create a membership to continue. Enter name and birthday; birthday gets 15% off.","Anda belum ahli — cipta keahlian untuk teruskan. Isi nama dan tarikh lahir; hari lahir diskaun 15%.","நீங்கள் இன்னும் உறுப்பினர் இல்லை — தொடர உறுப்பினர் உருவாக்கவும். பெயர், பிறந்த தேதி இடவும்; பிறந்த நாளில் 15% தள்ளுபடி.")}</div>
   <input class="guestInput" id="guestName" autocomplete="name" value="${escAttr(guestNameDraft)}" placeholder="${T("名字（必填）","Name (required)","Nama (wajib)","பெயர் (கட்டாயம்)")}">
   <div class="gsub" style="text-align:left;margin:10px 2px 4px">${T("生日（必填）","Birthday (required)","Tarikh lahir (wajib)","பிறந்த தேதி (கட்டாயம்)")}</div>
   <input class="guestInput" id="guestBirthday" type="date" autocomplete="bday" max="${_today}" value="${escAttr(guestBirthdayDraft)}">
-  <button class="guestBig" ${guestBusy?"disabled":""} onclick="guestRegisterMember()">${guestBusy?T("注册中…","Registering…","Mendaftar…","பதிவு செய்கிறது…"):T("注册并登录","Register & Log In","Daftar & Log Masuk","பதிவு & உள்நுழை")}</button>
+  <button class="guestBig" ${guestBusy?"disabled":""} onclick="guestRegisterMember()">${guestBusy?T("注册中…","Registering…","Mendaftar…","பதிவு செய்கிறது…"):T("注册并进入","Register & Enter","Daftar & Masuk","பதிவு & நுழை")}</button>
   <button class="guestBig ghost" onclick="guestOnboardStep='phone';renderGuestOnboarding()">${T("返回","Back","Kembali","பின்")}</button>
   <div class="guestNote">${T("名字和生日只作会员记录，保存在云端。","Name and birthday are saved in the cloud as your member record.","Nama dan tarikh lahir disimpan dalam awan sebagai rekod ahli.","பெயர் மற்றும் பிறந்த தேதி உறுப்பினர் பதிவாக மேகத்தில் சேமிக்கப்படும்.")}</div>`}
  if(guestOnboardStep==="lang")return head+`<div class="guestAsk">${guestIdentity&&guestIdentity.mode==="member"?"👑 "+esc(guestIdentity.name||"")+"<br>":""}${T("选择语言","Choose Language","Pilih Bahasa","மொழி தேர்வு")}</div>
@@ -1835,7 +1858,7 @@ async function guestLookupPhone(){
  try{if(typeof cloudFetchMembersWithStatus==="function"){const fr=await cloudFetchMembersWithStatus();cloudOk=!!fr.ok}
   else if(typeof cloudFetchMembers==="function")await cloudFetchMembers()}catch(e){cloudOk=false}
  const m=guestMemberLookup(guestPhoneDraft);
- if(m){guestBusy=false;guestPendingMember=m;guestOnboardStep="found";renderGuestOnboarding();return}
+ if(m){guestBusy=false;guestPendingMember=m;guestConfirmMember();return}
  if(!cloudOk){guestBusy=false;guestPendingMember=null;guestOnboardStep="phone";
   toast(T("云端暂时连不上，会员记录还没查到，请再点一次查找","Cloud is unreachable and membership was not checked yet — please tap Find again","Awan tidak dapat dicapai dan ahli belum disemak — tekan Cari sekali lagi","மேகம் இணையவில்லை; மீண்டும் தேடவும்"));
   renderGuestOnboarding();return}
@@ -1865,10 +1888,10 @@ async function guestRegisterMember(){
  if(!birthday){toast(T("请填正确的生日（不能是未来日期）","Please enter a valid birthday (not a future date)","Sila isi tarikh lahir yang betul (bukan tarikh akan datang)","சரியான பிறந்த தேதியை இடவும் (எதிர்கால தேதி அல்ல)"));return}
  const _r=await secFreshCheck();if(!_r.ok||!_r.state.open){renderGuestOnboarding();return}
  const existing=guestMemberLookup(guestPhoneDraft);
- if(existing){guestPendingMember=existing;guestOnboardStep="found";renderGuestOnboarding();
+ if(existing){guestPendingMember=existing;guestConfirmMember();
   toast(T("这个号码已经是会员，不能改名字","This number is already a member; the name cannot be changed here","Nombor ini sudah ahli; nama tidak boleh ditukar di sini","இந்த எண் ஏற்கனவே உறுப்பினர்; பெயரை மாற்ற முடியாது"));return}
  guestBusy=true;renderGuestOnboarding();
- const _now=Date.now();const m={phone:normalizePhone(guestPhoneDraft),name:name,birthday:birthday,points:0,discountPct:0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:_now,updatedAt:_now};
+ const _now=Math.max(Date.now(),memberDeletedAt(guestPhoneDraft)+1);const m={phone:normalizePhone(guestPhoneDraft),name:name,birthday:birthday,points:0,discountPct:0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:_now,updatedAt:_now};
  mergeMembersIntoLocal([m]);
  try{localStorage.setItem("iltm-member-pending",JSON.stringify(m))}catch(e){}
  guestPendingMember=m;guestIdentity={mode:"member",phone:String(m.phone),name:String(m.name),birthday:birthday,points:0,discountPct:0,visits:0,ordersCompleted:0,firstOrderDone:false,done:false};
@@ -2079,7 +2102,7 @@ function secRecalcGuestOrder(p,items){
  const large=totalQty>=SEC_LIMITS.largeQty||tc.total>=SEC_LIMITS.largeTotal||items.length>=SEC_LIMITS.largeLines;
  return{items:items,note:note,comboDiscount:combo,gross:gross,member:member,
   memberPhone:phone,memberName:member?String(member.name||""):"",
-  memberDiscount:md.amount,memberRate:md.pct,memberFirst:md.isNew,
+  memberDiscount:md.amount,memberRate:md.pct,memberFirst:md.isNew,memberBirthday:!!md.isBirthday,
   taxRate:taxRateNow(),svcRate:svcRateNow(),totalQty:totalQty,totalAmount:tc.total,
   needsStaffConfirm:large,flags:flags}}
 function secSanitizeIncomingOrder(p){
@@ -2290,7 +2313,7 @@ el.innerHTML=`<div class="successHero"><div class="successStars"></div><div clas
 ${items.length?`<div class="successGrid">${items.map(x=>{const d=dish(x.id);const ot=optsText(x.opts);const unit=unitPriceOf(x.id,x.opts);const dn=(x.dishNote||"").trim();
 return `<div class="successItem">${d.img?`<img src="${d.img}" alt="${escAttr(nameOf(d))}">`:`<div class="noimg successNoImg">${d.emoji}</div>`}<span class="successQty">× ${x.qty}</span><div class="successItemBody"><b>${codeTagHtml(d)} ${esc(nameOf(d))}</b><div class="en">${esc(d.en)}</div>${ot?`<div class="optLine">${esc(ot)}</div>`:""}${dn?`<div class="successNote">📝 ${esc(T("备注：","Note: ","Nota: ","குறிப்பு: ")+dn)}</div>`:""}<span class="price">${unit===null?priceText(x.id):"RM "+(unit*x.qty).toFixed(2)}</span>${lastOrder&&lastOrder.unitStatus?`<div style="margin-top:5px">${[...new Set(lineUnitStatuses(lastOrder,items.indexOf(x)))].map(v=>unitStBadge(v)).join(" ")}</div>`:""}</div></div>`}).join("")}</div>`
 :`<div class="empty">${L("订单还是空的<br>回菜单点 + 加菜","Your order is empty<br>Tap + on the menu to add dishes")}</div>`}
-${comboLineHtml(combo.discount,combo.pairs)}${(()=>{const md=lastOrder&&lastOrder.memberDiscount!==undefined?{pct:Number(lastOrder.memberRate)||0,amount:Number(lastOrder.memberDiscount)||0,isNew:!!lastOrder.memberFirst}:guestMemberDiscount(Math.max(0,pricedSum-combo.discount));const tc=taxCalcFor(pricedSum-combo.discount-md.amount,lastOrder,true);return memberDiscountRowHtml(md)+chargeRowsHtml(tc,"margin-top:8px")+`<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:12px"><span style="font-weight:700;color:#475569">${L("合计金额","Total Amount")}</span><b style="color:#C8376D;font-size:15px">${unpricedQty===totalQty&&totalQty>0?"RM __.__":"RM "+tc.total.toFixed(2)}</b></div>`})()}</div>
+${comboLineHtml(combo.discount,combo.pairs)}${(()=>{const md=lastOrder&&lastOrder.memberDiscount!==undefined?{pct:Number(lastOrder.memberRate)||0,amount:Number(lastOrder.memberDiscount)||0,isNew:!!lastOrder.memberFirst,isBirthday:!!lastOrder.memberBirthday}:guestMemberDiscount(Math.max(0,pricedSum-combo.discount));const tc=taxCalcFor(pricedSum-combo.discount-md.amount,lastOrder,true);return memberDiscountRowHtml(md)+chargeRowsHtml(tc,"margin-top:8px")+`<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:12px"><span style="font-weight:700;color:#475569">${L("合计金额","Total Amount")}</span><b style="color:#C8376D;font-size:15px">${unpricedQty===totalQty&&totalQty>0?"RM __.__":"RM "+tc.total.toFixed(2)}</b></div>`})()}</div>
 <div class="successBtns"><button class="successBtn primary" onclick="goMenu()">${T("回菜单","Back to Menu","Kembali ke Menu","மெனுவுக்குத் திரும்பு")}</button><button class="successBtn" onclick="switchTab('${isGuestMode()?"order":"queue"}')">${T("查看订单","View Order","Lihat Pesanan","ஆர்டரைப் பார்")}</button></div>`;
 const clocheVideo=document.getElementById("clocheVideo");
 if(clocheVideo){try{clocheVideo.pause();clocheVideo.currentTime=0}catch(e){}
@@ -2342,11 +2365,11 @@ const _mdBase=_secRec?Math.max(0,_secRec.gross-combo.discount):Math.max(0,items.
 const _md=_secRec?{amount:_secRec.memberDiscount,pct:_secRec.memberRate,isNew:_secRec.memberFirst}:guestMemberDiscount(_mdBase);
 const _needsConfirm=!!(_secRec&&_secRec.needsStaffConfirm);
 const _secFlags=_secRec?[...new Set([...(secSubmit?secSubmit.flags:[]),..._secRec.flags])]:[];
-lastOrder={guestFingerprint:secSubmit?secSubmit.fingerprint:"",guestSessionHash:secSubmit?secSubmit.sessionHash:"",idempotencyKey:secSubmit?secSubmit.idempotencyKey:"",needsStaffConfirm:_needsConfirm,staffConfirmed:false,securityFlags:_secFlags,memberPhone:_secRec?_secRec.memberPhone:guestMember.memberPhone,memberName:_secRec?_secRec.memberName:guestMember.memberName,memberDiscount:_md.amount,memberRate:_md.pct,memberFirst:_md.isNew,takeawayNo:takeawayAssign?takeawayAssign.no:"",takeawaySeq:takeawayAssign?takeawayAssign.seq:0,takeawayDay:takeawayAssign?takeawayAssign.day:"",takeawayOffline:!!(takeawayAssign&&takeawayAssign.offline),addOn:isAddOn,staff:posCfg.currentStaff||"",oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,items:items,table:table,note:note,cloud:"pending",remoteStatus:"",unitStatus:Array(items.reduce((a,x)=>a+x.qty,0)).fill(0),createdAt:Date.now()};
-myOrders.push({guestFingerprint:lastOrder.guestFingerprint,guestSessionHash:lastOrder.guestSessionHash,idempotencyKey:lastOrder.idempotencyKey,needsStaffConfirm:_needsConfirm,securityFlags:_secFlags,memberPhone:lastOrder.memberPhone,memberName:lastOrder.memberName,memberDiscount:lastOrder.memberDiscount,memberRate:lastOrder.memberRate,memberFirst:lastOrder.memberFirst,takeawayNo:lastOrder.takeawayNo,takeawaySeq:lastOrder.takeawaySeq,takeawayDay:lastOrder.takeawayDay,oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,guestToken:isGuestMode()?guestSessionToken():"",items:items,table:table,note:note,unitStatus:lastOrder.unitStatus.slice(),createdAt:lastOrder.createdAt});saveMyOrders();
+lastOrder={guestFingerprint:secSubmit?secSubmit.fingerprint:"",guestSessionHash:secSubmit?secSubmit.sessionHash:"",idempotencyKey:secSubmit?secSubmit.idempotencyKey:"",needsStaffConfirm:_needsConfirm,staffConfirmed:false,securityFlags:_secFlags,memberPhone:_secRec?_secRec.memberPhone:guestMember.memberPhone,memberName:_secRec?_secRec.memberName:guestMember.memberName,memberDiscount:_md.amount,memberRate:_md.pct,memberFirst:_md.isNew,memberBirthday:!!_md.isBirthday,takeawayNo:takeawayAssign?takeawayAssign.no:"",takeawaySeq:takeawayAssign?takeawayAssign.seq:0,takeawayDay:takeawayAssign?takeawayAssign.day:"",takeawayOffline:!!(takeawayAssign&&takeawayAssign.offline),addOn:isAddOn,staff:posCfg.currentStaff||"",oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,items:items,table:table,note:note,cloud:"pending",remoteStatus:"",unitStatus:Array(items.reduce((a,x)=>a+x.qty,0)).fill(0),createdAt:Date.now()};
+myOrders.push({guestFingerprint:lastOrder.guestFingerprint,guestSessionHash:lastOrder.guestSessionHash,idempotencyKey:lastOrder.idempotencyKey,needsStaffConfirm:_needsConfirm,securityFlags:_secFlags,memberPhone:lastOrder.memberPhone,memberName:lastOrder.memberName,memberDiscount:lastOrder.memberDiscount,memberRate:lastOrder.memberRate,memberFirst:lastOrder.memberFirst,memberBirthday:!!lastOrder.memberBirthday,takeawayNo:lastOrder.takeawayNo,takeawaySeq:lastOrder.takeawaySeq,takeawayDay:lastOrder.takeawayDay,oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,guestToken:isGuestMode()?guestSessionToken():"",items:items,table:table,note:note,unitStatus:lastOrder.unitStatus.slice(),createdAt:lastOrder.createdAt});saveMyOrders();
 let oi=0;cart.forEach(x=>{for(let i=0;i<x.qty;i++)queue.push({takeawayNo:lastOrder.takeawayNo,id:x.id,st:0,table:table,note:note,dishNote:(x.dishNote||"").trim(),opts:(x.opts||[]).map(o=>({g:o.g,v:o.v})),oid:oid,oi:oi++})});
 const now=Date.now();
-cloudRememberOrder({guestFingerprint:lastOrder.guestFingerprint,guestSessionHash:lastOrder.guestSessionHash,idempotencyKey:lastOrder.idempotencyKey,needsStaffConfirm:_needsConfirm,staffConfirmed:false,securityFlags:_secFlags,memberPhone:lastOrder.memberPhone,memberName:lastOrder.memberName,memberDiscount:lastOrder.memberDiscount,memberRate:lastOrder.memberRate,memberFirst:lastOrder.memberFirst,takeawayNo:lastOrder.takeawayNo,takeawaySeq:lastOrder.takeawaySeq,takeawayDay:lastOrder.takeawayDay,addOn:isAddOn,staff:posCfg.currentStaff||"",oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,comboDiscount:combo.discount,table:table,note:note,items:items,unitStatus:Array(oi).fill(0),
+cloudRememberOrder({guestFingerprint:lastOrder.guestFingerprint,guestSessionHash:lastOrder.guestSessionHash,idempotencyKey:lastOrder.idempotencyKey,needsStaffConfirm:_needsConfirm,staffConfirmed:false,securityFlags:_secFlags,memberPhone:lastOrder.memberPhone,memberName:lastOrder.memberName,memberDiscount:lastOrder.memberDiscount,memberRate:lastOrder.memberRate,memberFirst:lastOrder.memberFirst,memberBirthday:!!lastOrder.memberBirthday,takeawayNo:lastOrder.takeawayNo,takeawaySeq:lastOrder.takeawaySeq,takeawayDay:lastOrder.takeawayDay,addOn:isAddOn,staff:posCfg.currentStaff||"",oid:oid,receiptNo:receiptNo,sessionNo:sessionNo,taxRate:taxRate,svcRate:svcRate,comboDiscount:combo.discount,table:table,note:note,items:items,unitStatus:Array(oi).fill(0),
 source:isGuestMode()?"guest":"staff",deviceId:cloudDeviceId,totalQty:oi,
 totalAmount:taxCalc(_mdBase-_md.amount,taxRate,svcRate).total,comboDiscount:combo.discount,createdAt:now,updatedAt:now});
 cloudEnqueue({t:"order",oid:oid});
@@ -2526,26 +2549,44 @@ function taxCalc(amount,rate,svcRate){
 
 /* v1.0.98 member discount: new member first order 10%, regular 6%,
    on food subtotal before service/SST. Settings editable, synced. */
-let memberCfg={newPct:10,regularPct:6};
+let memberCfg={newPct:10,regularPct:6,birthdayPct:15};
 try{const _m=JSON.parse(localStorage.getItem("iltm-member-cfg")||"null");
  if(_m&&typeof _m==="object"){if(isFinite(Number(_m.newPct)))memberCfg.newPct=Math.min(50,Math.max(0,Number(_m.newPct)));
-  if(isFinite(Number(_m.regularPct)))memberCfg.regularPct=Math.min(50,Math.max(0,Number(_m.regularPct)))}}catch(e){}
+  if(isFinite(Number(_m.regularPct)))memberCfg.regularPct=Math.min(50,Math.max(0,Number(_m.regularPct)));
+  if(isFinite(Number(_m.birthdayPct)))memberCfg.birthdayPct=Math.min(50,Math.max(0,Number(_m.birthdayPct)))}}catch(e){}
 function saveMemberCfg(){try{localStorage.setItem("iltm-member-cfg",JSON.stringify(memberCfg))}catch(e){}
  if(typeof cloudPushStateSoon==="function")cloudPushStateSoon()}
 function setMemberRate(which,v){v=Math.min(50,Math.max(0,Math.round(Number(v)*2)/2||0));
- if(which==="new")memberCfg.newPct=v;else memberCfg.regularPct=v;saveMemberCfg();refreshTaxViews()}
-function stepMemberRate(which,d){setMemberRate(which,(which==="new"?memberCfg.newPct:memberCfg.regularPct)+d)}
+ if(which==="new")memberCfg.newPct=v;else if(which==="birthday")memberCfg.birthdayPct=v;else memberCfg.regularPct=v;saveMemberCfg();refreshTaxViews()}
+function stepMemberRate(which,d){setMemberRate(which,(which==="new"?memberCfg.newPct:which==="birthday"?memberCfg.birthdayPct:memberCfg.regularPct)+d)}
 function memberIsNew(m){return !!m&&!m.firstOrderDone&&!(Number(m.visits)>0)&&!(Number(m.ordersCompleted)>0)}
-function memberRateFor(m){if(!m)return 0;return memberIsNew(m)?memberCfg.newPct:memberCfg.regularPct}
-function memberDiscountFor(base,member){const pct=memberRateFor(member);
- return{pct:pct,amount:round2(Math.max(0,base)*pct/100),isNew:memberIsNew(member)}}
+/* v1.0.121 (Chua): birthday = 15% off that day (Asia/Singapore
+   month/day). Highest applicable wins: new first 10% / regular 6% /
+   member's own discount % / birthday 15%. */
+function memberIsBirthday(m,now){if(!m)return false;
+ const b=(typeof validBirthday==="function"?validBirthday(m.birthday):String(m.birthday||""));if(!b)return false;
+ let md="";try{md=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Singapore",month:"2-digit",day:"2-digit"}).format(now?new Date(now):new Date())}catch(e){
+  const t=now?new Date(now):new Date();md=String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
+ if(b.slice(5)===md)return true;
+ if(b.slice(5)==="02-29"&&md==="02-28"){const y=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Singapore",year:"numeric"}).format(now?new Date(now):new Date()));
+  return !((y%4===0&&y%100!==0)||y%400===0)}
+ return false}
+function memberRateInfo(m){if(!m)return{pct:0,isNew:false,isBirthday:false};
+ const base=memberIsNew(m)?memberCfg.newPct:memberCfg.regularPct;
+ const own=Math.min(50,Math.max(0,Number(m.discountPct)||0));
+ const bday=memberIsBirthday(m)?memberCfg.birthdayPct:0;
+ const pct=Math.max(base,own,bday);
+ return{pct:pct,isNew:memberIsNew(m)&&pct===base&&pct>=own&&pct>=bday,isBirthday:bday>0&&pct===bday}}
+function memberRateFor(m){return memberRateInfo(m).pct}
+function memberDiscountFor(base,member){const info=memberRateInfo(member);
+ return{pct:info.pct,amount:round2(Math.max(0,base)*info.pct/100),isNew:info.isNew,isBirthday:info.isBirthday}}
 function guestCurrentMember(){
  if(typeof guestIdentity==="undefined"||!guestIdentity||guestIdentity.mode!=="member")return null;
  return (typeof guestMemberLookup==="function"&&guestMemberLookup(guestIdentity.phone))||guestIdentity}
 function guestMemberDiscount(base){return memberDiscountFor(base,guestCurrentMember())}
 function memberDiscountRowHtml(d){
  if(!d||!(d.amount>0))return "";
- return `<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span style="font-weight:700;color:#C8376D">👑 ${T("会员折扣","Member Discount","Diskaun Ahli","உறுப்பினர் தள்ளுபடி")}${pctText(d.pct)}${d.isNew?" · "+T("首单","first order","pesanan pertama","முதல் ஆர்டர்"):""}</span><span style="color:#C8376D;font-weight:900">-RM ${d.amount.toFixed(2)}</span></div>`}
+ return `<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span style="font-weight:700;color:#C8376D">${d.isBirthday?"🎂 "+T("生日折扣","Birthday Discount","Diskaun Hari Lahir","பிறந்த நாள் தள்ளுபடி"):"👑 "+T("会员折扣","Member Discount","Diskaun Ahli","உறுப்பினர் தள்ளுபடி")}${pctText(d.pct)}${d.isNew&&!d.isBirthday?" · "+T("首单","first order","pesanan pertama","முதல் ஆர்டர்"):""}</span><span style="color:#C8376D;font-weight:900">-RM ${d.amount.toFixed(2)}</span></div>`}
 function chargeRatesOf(o,fallbackCurrent){
  if(o&&(isFinite(Number(o.taxRate))&&o.taxRate!==null&&o.taxRate!==undefined||isFinite(Number(o.svcRate))&&o.svcRate!==null&&o.svcRate!==undefined))
   return{rate:Number(o.taxRate)||0,svcRate:Number(o.svcRate)||0};
@@ -2598,6 +2639,7 @@ function taxSettingsBodyHtml(){
 <div style="font-size:11px;color:#94a3b8;font-weight:700">${T("新会员首单、普通会员每次，按食物小计折扣，服务费和 SST 按折扣后算。客人购物车、结账、收据都会显示。","New member first order / regular member every order, off the food subtotal; service & SST after discount. Shown in cart, checkout and receipt.","Ahli baharu pesanan pertama / ahli biasa setiap pesanan, atas subjumlah makanan.","புதிய உறுப்பினர் முதல் ஆர்டர் / வழக்கமான உறுப்பினர் ஒவ்வொரு ஆர்டர்.")}</div>
 <div style="display:flex;gap:6px;align-items:center;margin:6px 2px"><span style="font-size:12px;font-weight:800;min-width:86px">${T("新会员首单","New first","Baharu pertama","புதிய முதல்")}</span><button class="smallBtn" onclick="stepMemberRate('new',-0.5)">−</button><b style="font-size:13px">${pctText(memberCfg.newPct)}</b><button class="smallBtn" onclick="stepMemberRate('new',0.5)">＋</button></div>
 <div style="display:flex;gap:6px;align-items:center;margin:6px 2px"><span style="font-size:12px;font-weight:800;min-width:86px">${T("普通会员","Regular","Biasa","வழக்கமான")}</span><button class="smallBtn" onclick="stepMemberRate('regular',-0.5)">−</button><b style="font-size:13px">${pctText(memberCfg.regularPct)}</b><button class="smallBtn" onclick="stepMemberRate('regular',0.5)">＋</button></div>
+<div style="display:flex;gap:6px;align-items:center;margin:6px 2px"><span style="font-size:12px;font-weight:800;min-width:86px">🎂 ${T("生日当天","Birthday","Hari lahir","பிறந்த நாள்")}</span><button class="smallBtn" onclick="stepMemberRate('birthday',-0.5)">−</button><b style="font-size:13px">${pctText(memberCfg.birthdayPct)}</b><button class="smallBtn" onclick="stepMemberRate('birthday',0.5)">＋</button></div>
 <div style="font-size:12px;font-weight:800;color:#cbd5e1;margin-top:6px">${T("例","Example","Contoh","எடுத்துக்காட்டு")}: ${L("小计","Subtotal")} RM 100.00${ex.svc>0?" + "+svcLabel(ex.svcRate)+" RM "+ex.svc.toFixed(2):""}${ex.tax>0?" + "+taxLabel(ex.rate)+" RM "+ex.tax.toFixed(2):""} = ${L("合计","Total")} <b style="color:#C8376D">RM ${ex.total.toFixed(2)}</b></div>`}
 
 /* v1.0.88 new-order alert sound (user 24 Dec 1:28am: 进单震动好,
@@ -2791,7 +2833,7 @@ function memberFind(phone){phone=normalizePhone(phone);
 function memberAdd(phone,name,discountPct){
  phone=normalizePhone(phone);if(!phone)return null;
  let m=memberFind(phone);
- if(!m){const _now=Date.now();m={phone:phone,name:String(name||""),points:0,discountPct:Number(discountPct)||0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:0,updatedAt:_now};
+ if(!m){const _now=Math.max(Date.now(),memberDeletedAt(phone)+1);m={phone:phone,name:String(name||""),points:0,discountPct:Number(discountPct)||0,spent:0,visits:0,ordersCompleted:0,firstOrderDone:false,createdAt:_now,lastLoginAt:0,updatedAt:_now};
   sysData.members.push(m)}
  else{if(name)m.name=String(name);if(discountPct!==undefined)m.discountPct=Number(discountPct)||0;m.updatedAt=Math.max(Date.now(),(Number(m.updatedAt)||0)+1)}
  saveSysData();return m}
@@ -2803,6 +2845,31 @@ function memberRedeem(phone,points){
  const m=memberFind(phone);if(!m)return 0;
  const use=Math.min(m.points,Math.max(0,Math.floor(Number(points)||0)));
  m.points-=use;m.updatedAt=Math.max(Date.now(),(Number(m.updatedAt)||0)+1);saveSysData();return round2(use*0.01)} /* 100分 = RM1 */
+/* v1.0.121 (Chua: 会员为什么没有的删除？) staff-only member delete */
+function memberDelete(phone){
+ if(typeof isGuestMode==="function"&&isGuestMode())return false;
+ phone=normalizePhone(phone);if(!phone)return false;
+ const cur=memberFind(phone);
+ const deletedAt=Math.max(Date.now(),(Number(cur&&cur.updatedAt)||0)+1);
+ mergeDeletedMembers([{phone:phone,deletedAt:deletedAt}]);
+ sysData.members=(sysData.members||[]).filter(m=>normalizePhone(m.phone)!==phone);
+ saveGuestMemberCache(guestMemberCache().filter(m=>normalizePhone(m.phone)!==phone));
+ try{const _pend=JSON.parse(localStorage.getItem("iltm-member-pending")||"null");
+  if(_pend&&normalizePhone(_pend.phone)===phone)localStorage.removeItem("iltm-member-pending")}catch(e){}
+ if(typeof guestIdentity!=="undefined"&&guestIdentity&&guestIdentity.mode==="member"&&normalizePhone(guestIdentity.phone)===phone){
+  guestIdentity=null;guestPendingMember=null;guestOnboardStep="ask";
+  try{sessionStorage.removeItem("iltm-guest-identity")}catch(e){}
+  if(typeof renderGuestMemberBar==="function")renderGuestMemberBar()}
+ try{localStorage.setItem("iltm-sys-data",JSON.stringify(sysData))}catch(e){}
+ if(typeof cloudMembersPushSoon==="function")cloudMembersPushSoon();
+ if(typeof cloudPushMembersNow==="function")cloudPushMembersNow().catch(()=>{});
+ return true}
+function memberDeleteConfirm(phone){
+ const m=memberFind(phone);if(!m)return false;
+ const label=(m.name||"会员")+" · "+m.phone;
+ if(typeof confirm==="function"&&!confirm("确定删除这个会员？\n"+label+"\n删除后记录没有了。"))return false;
+ if(memberDelete(phone)){toast("🗑️ 已删除会员 "+label);renderSys();return true}
+ return false}
 /* ---- reservations / waiting queue ---- */
 function reservationAdd(name,phone,time,guests,table){
  const r={id:"r"+Date.now().toString(36),name:String(name||""),phone:String(phone||""),
@@ -2849,7 +2916,7 @@ function posBillCalc(list,opts){
  const tc=stamped?taxCalc(subtotal,Number(stamped.taxRate)||0,Number(stamped.svcRate)||0):taxCalc(subtotal);
  const cashPayable=posCfg.rounding?round5(tc.total):tc.total;
  return{gross:gross,combo:round2(combo),manualDiscount:manual,memberDiscount:memberDisc,
-  redeemAmount:redeemAmt,memberRate:_md.pct,memberFirst:_md.isNew,subtotal:subtotal,svc:tc.svc,svcRate:tc.svcRate,tax:tc.tax,taxRate:tc.rate,
+  redeemAmount:redeemAmt,memberRate:_md.pct,memberFirst:_md.isNew,memberBirthday:!!_md.isBirthday,subtotal:subtotal,svc:tc.svc,svcRate:tc.svcRate,tax:tc.tax,taxRate:tc.rate,
   total:tc.total,cashPayable:round2(cashPayable),roundingDiff:round2(cashPayable-tc.total),member:member}}
 let posPayState=null,posCheckoutBusy={};
 function posPayInit(table){
@@ -3184,7 +3251,7 @@ function posCheckoutHtml(tableName,list,pickLabel){
  ${row("小计",rm(b.gross))}
  ${b.combo>0?row("套餐优惠","-"+rm(b.combo)):""}
  ${b.manualDiscount>0?row("折扣（"+esc(st.discountReason)+"）","-"+rm(b.manualDiscount)):""}
- ${b.memberDiscount>0?row("👑 会员折扣"+pctText(b.memberRate)+(b.memberFirst?" · 首单":""),"-"+rm(b.memberDiscount)):""}
+ ${b.memberDiscount>0?row((b.memberBirthday?"🎂 生日折扣":"👑 会员折扣")+pctText(b.memberRate)+(b.memberFirst&&!b.memberBirthday?" · 首单":""),"-"+rm(b.memberDiscount)):""}
  ${b.redeemAmount>0?row("积分抵扣","-"+rm(b.redeemAmount)):""}
  ${b.svc>0?row(svcLabel(b.svcRate),rm(b.svc)):""}
  ${b.tax>0?row(taxLabel(b.taxRate),rm(b.tax)):""}
@@ -3217,7 +3284,7 @@ function posCheckoutHtml(tableName,list,pickLabel){
  <label>用积分（100分=RM1）<input type="number" inputmode="numeric" value="${st.redeemPoints||""}" placeholder="0"
   onchange="posPayState.redeemPoints=Number(this.value)||0;renderCounter()"></label>
  </div>
- ${member?`<div class="posMemberInfo">👤 ${esc(member.name||"会员")} · ${member.points} 分 · 👑 会员折扣${pctText(memberRateFor(member))}${memberIsNew(member)?" · 首单":""}</div>`
+ ${member?`<div class="posMemberInfo">👤 ${esc(member.name||"会员")} · ${member.points} 分 · ${memberRateInfo(member).isBirthday?"🎂 生日折扣":"👑 会员折扣"}${pctText(memberRateFor(member))}${memberIsNew(member)&&!memberRateInfo(member).isBirthday?" · 首单":""}</div>`
   :st.memberPhone?`<div class="posMemberInfo">没找到这个会员，去「系统 → 会员」先加</div>`:""}
  <div class="posFormGrid">
  <label>e-Invoice TIN <input value="${escAttr(st.tin)}" placeholder="顾客 TIN（要才填）" onchange="posPayState.tin=this.value"></label>
@@ -3343,7 +3410,8 @@ function renderSys(){
   `<div class="sysHint">👑 会员记录 ${sysData.members.length} 人（号码保存在云端，换手机也在）</div>`+
   sysData.members.slice().sort((a,b)=>(b.lastLoginAt||b.updatedAt||0)-(a.lastLoginAt||a.updatedAt||0)).map(m=>`<div class="sysRow"><span><b>${esc(m.name||"会员")} · ${esc(m.phone)}</b>
    <small>${m.points} 分 · 折扣 ${m.discountPct||0}% · 来过 ${m.visits||0} 次 · 订单 ${m.ordersCompleted||0} 单 · 共消费 ${rm(m.spent||0)}</small>
-   <small>${m.birthday?"生日 "+esc(m.birthday)+" · ":""}注册 ${m.createdAt?new Date(m.createdAt).toLocaleDateString("zh-CN"):"—"} · 最近登录 ${m.lastLoginAt?new Date(m.lastLoginAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}):"—"}</small></span></div>`).join("")}
+   <small>${m.birthday?"生日 "+esc(m.birthday)+" · ":""}注册 ${m.createdAt?new Date(m.createdAt).toLocaleDateString("zh-CN"):"—"} · 最近登录 ${m.lastLoginAt?new Date(m.lastLoginAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}):"—"}</small></span>
+   <span class="sysRowBtns"><button style="background:#dc2626;padding:11px 18px;font-size:14px" onclick="memberDeleteConfirm('${escAttr(m.phone)}')">删除</button></span></div>`).join("")}
  else if(sysModule==="kds"){
   const orders=counterOrders();
   body=`<div class="sysHint">厨房大字显示：点按钮改状态，超过 15 分钟变红。</div><div class="kdsGrid">`+
@@ -4699,7 +4767,7 @@ function cloudOrderDoc(p){
   const status=(p.cleared||(us.length&&us.every(s=>s>=3)))?"cleared":(us.length&&us.every(s=>s>=2)?"served":(us.some(s=>s>=1)?"cooking":"new"));
   return{fields:{kind:fsStr("iltm_order"),oid:fsStr(p.oid),table:fsStr(p.table),note:fsStr(p.note),
     itemsJson:fsStr(JSON.stringify(p.items||[])),unitStatusJson:fsStr(JSON.stringify(us)),receiptNo:fsStr(p.receiptNo||receiptNoOf(p)),sessionNo:fsStr(p.sessionNo||""),comboDiscount:fsNum(p.comboDiscount),taxRate:fsNum(p.taxRate),svcRate:fsNum(p.svcRate),
-    addOn:{booleanValue:!!p.addOn},memberPhone:fsStr(p.memberPhone||""),memberName:fsStr(p.memberName||""),memberDiscount:fsNum(p.memberDiscount),memberRate:fsNum(p.memberRate),memberFirst:{booleanValue:!!p.memberFirst},takeawayNo:fsStr(p.takeawayNo||""),takeawaySeq:fsInt(p.takeawaySeq),takeawayDay:fsStr(p.takeawayDay||""),staff:fsStr(p.staff||""),status:fsStr(status),cleared:{booleanValue:status==="cleared"},source:fsStr(p.source||""),deviceId:fsStr(p.deviceId||cloudDeviceId),
+    addOn:{booleanValue:!!p.addOn},memberPhone:fsStr(p.memberPhone||""),memberName:fsStr(p.memberName||""),memberDiscount:fsNum(p.memberDiscount),memberRate:fsNum(p.memberRate),memberFirst:{booleanValue:!!p.memberFirst},memberBirthday:{booleanValue:!!p.memberBirthday},takeawayNo:fsStr(p.takeawayNo||""),takeawaySeq:fsInt(p.takeawaySeq),takeawayDay:fsStr(p.takeawayDay||""),staff:fsStr(p.staff||""),status:fsStr(status),cleared:{booleanValue:status==="cleared"},source:fsStr(p.source||""),deviceId:fsStr(p.deviceId||cloudDeviceId),
     guestFingerprint:fsStr(p.guestFingerprint||""),guestSessionHash:fsStr(p.guestSessionHash||""),
     idempotencyKey:fsStr(p.idempotencyKey||""),needsStaffConfirm:{booleanValue:!!p.needsStaffConfirm},
     staffConfirmed:{booleanValue:!!p.staffConfirmed},securityFlagsJson:fsStr(JSON.stringify(p.securityFlags||[])),
@@ -4714,7 +4782,7 @@ function cloudDecodeOrder(doc){
   try{us=JSON.parse(fsGet(f,"unitStatusJson")||"[]")}catch(e){}
   const name=String(doc.name||"");
   return{oid:fsGet(f,"oid")||name.split("/").pop(),receiptNo:fsGet(f,"receiptNo")||"",sessionNo:fsGet(f,"sessionNo")||"",comboDiscount:fsGet(f,"comboDiscount")||0,taxRate:fsGet(f,"taxRate"),svcRate:fsGet(f,"svcRate"),table:fsGet(f,"table")||"",note:fsGet(f,"note")||"",
-    items:Array.isArray(items)?items:[],unitStatus:Array.isArray(us)?us:[],addOn:fsGet(f,"addOn")===true,memberPhone:fsGet(f,"memberPhone")||"",memberName:fsGet(f,"memberName")||"",memberDiscount:fsGet(f,"memberDiscount")||0,memberRate:fsGet(f,"memberRate")||0,memberFirst:fsGet(f,"memberFirst")===true,takeawayNo:fsGet(f,"takeawayNo")||"",takeawaySeq:fsGet(f,"takeawaySeq")||0,takeawayDay:fsGet(f,"takeawayDay")||"",staff:fsGet(f,"staff")||"",
+    items:Array.isArray(items)?items:[],unitStatus:Array.isArray(us)?us:[],addOn:fsGet(f,"addOn")===true,memberPhone:fsGet(f,"memberPhone")||"",memberName:fsGet(f,"memberName")||"",memberDiscount:fsGet(f,"memberDiscount")||0,memberRate:fsGet(f,"memberRate")||0,memberFirst:fsGet(f,"memberFirst")===true,memberBirthday:fsGet(f,"memberBirthday")===true,takeawayNo:fsGet(f,"takeawayNo")||"",takeawaySeq:fsGet(f,"takeawaySeq")||0,takeawayDay:fsGet(f,"takeawayDay")||"",staff:fsGet(f,"staff")||"",
     status:fsGet(f,"status")||"new",cleared:fsGet(f,"cleared")===true||fsGet(f,"status")==="cleared",source:fsGet(f,"source")||"",deviceId:fsGet(f,"deviceId")||"",
     guestFingerprint:fsGet(f,"guestFingerprint")||"",guestSessionHash:fsGet(f,"guestSessionHash")||"",
     idempotencyKey:fsGet(f,"idempotencyKey")||"",needsStaffConfirm:fsGet(f,"needsStaffConfirm")===true,
@@ -4729,14 +4797,16 @@ function cloudStateDoc(updatedAt){
 }
 
 /* v1.0.98 members cloud doc: iltm_menu_state/members (merge by phone) */
-function cloudMembersDoc(){return{fields:{kind:fsStr("iltm_members"),membersJson:fsStr(JSON.stringify(mergeMembersIntoLocal([]))),updatedAt:fsInt(Date.now()),updatedBy:fsStr(cloudDeviceId)}}}
+function cloudMembersDoc(){return{fields:{kind:fsStr("iltm_members"),membersJson:fsStr(JSON.stringify(mergeMembersIntoLocal([]))),deletedJson:fsStr(JSON.stringify(deletedMemberList())),updatedAt:fsInt(Date.now()),updatedBy:fsStr(cloudDeviceId)}}}
 let cloudMembersLastOk=false;
 async function cloudFetchMembersWithStatus(){
  if(typeof fetch!=="function"){cloudMembersLastOk=false;return{ok:false,list:mergeMembersIntoLocal([])}}
  try{const res=await cloudFetch("/"+CLOUD.state+"/members","GET");
   if(res.status===404){cloudMembersLastOk=true;return{ok:true,missing:true,list:mergeMembersIntoLocal([])}}
   if(res.ok&&res.json&&res.json.fields){
-   let list=[];try{list=JSON.parse(fsGet(res.json.fields,"membersJson")||"[]")}catch(e){cloudMembersLastOk=false;return{ok:false,list:mergeMembersIntoLocal([])}}
+   let list=[];try{list=JSON.parse(fsGet(res.json.fields,"membersJson")||"[]");
+    const _del=JSON.parse(fsGet(res.json.fields,"deletedJson")||"[]");
+    if(Array.isArray(_del))mergeDeletedMembers(_del)}catch(e){cloudMembersLastOk=false;return{ok:false,list:mergeMembersIntoLocal([])}}
    if(!Array.isArray(list)){cloudMembersLastOk=false;return{ok:false,list:mergeMembersIntoLocal([])}}
    cloudMembersLastOk=true;return{ok:true,list:mergeMembersIntoLocal(list)}}
  }catch(e){}
@@ -4763,6 +4833,7 @@ async function cloudPushMembersNow(){
     _ex.lastLoginAt=Math.max(Number(_ex.lastLoginAt)||0,Number(mine.lastLoginAt)||0);
     if(!_ex.createdAt)_ex.createdAt=Number(mine.createdAt)||Number(_ex.updatedAt)||Date.now()}}
   const doc={fields:{kind:fsStr("iltm_members"),membersJson:fsStr(JSON.stringify(remote)),
+   deletedJson:fsStr(JSON.stringify(deletedMemberList())),
    updatedAt:fsInt(Date.now()),updatedBy:fsStr(cloudDeviceId)}};
   const res=await cloudFetch("/"+CLOUD.state+"/members","PATCH",doc);
   if(res&&res.ok){try{localStorage.removeItem("iltm-member-pending")}catch(e){}return true}
@@ -5038,6 +5109,7 @@ async function cloudPollState(){
         try{localStorage.setItem("iltm-tax",JSON.stringify(taxCfg))}catch(e){}}
       if(mb&&typeof mb==="object"){if(isFinite(Number(mb.newPct)))memberCfg.newPct=Math.min(50,Math.max(0,Number(mb.newPct)));
         if(isFinite(Number(mb.regularPct)))memberCfg.regularPct=Math.min(50,Math.max(0,Number(mb.regularPct)));
+        if(isFinite(Number(mb.birthdayPct)))memberCfg.birthdayPct=Math.min(50,Math.max(0,Number(mb.birthdayPct)));
         try{localStorage.setItem("iltm-member-cfg",JSON.stringify(memberCfg))}catch(e){}}
     }finally{applyingRemoteState=false}
     cloudStateAppliedAt=at;lsSet("iltm-cloud-state-at",at);
@@ -5513,7 +5585,7 @@ function customerReceiptLines(o,disc,pay){
  lines.push({d:true},{t:PT("小计","Subtotal","Subjumlah","துணை மொத்தம்")+"  RM "+subtotal.toFixed(2),s:28});
  if(d2>0)lines.push({t:PT("套餐优惠","Set Discount","Diskaun Set","செட் தள்ளுபடி")+" -RM "+d2.toFixed(2),s:28});
  if(manualD>0)lines.push({t:PT("折扣","Discount","Diskaun","")+(o.discountReason?" ("+o.discountReason+")":"")+" -RM "+manualD.toFixed(2),s:28});
- if(memberD>0)lines.push({t:PT("会员折扣","Member Discount","Diskaun Ahli","")+(o.memberRate?pctText(o.memberRate):"")+" -RM "+memberD.toFixed(2),s:28});
+ if(memberD>0)lines.push({t:(o.memberBirthday?PT("生日折扣","Birthday Discount","Diskaun Hari Lahir",""):PT("会员折扣","Member Discount","Diskaun Ahli",""))+(o.memberRate?pctText(o.memberRate):"")+" -RM "+memberD.toFixed(2),s:28});
  if(redeemD>0)lines.push({t:PT("积分抵扣","Points Redeemed","Mata Ditebus","")+" -RM "+redeemD.toFixed(2),s:28});
  if(tc.svc>0)lines.push({t:PT("服务费 ","Service Charge ","Caj Perkhidmatan ","")+pctText(tc.svcRate)+"  RM "+tc.svc.toFixed(2),s:28});
  if(tc.tax>0)lines.push({t:"SST "+pctText(tc.rate)+"  RM "+tc.tax.toFixed(2),s:28});
@@ -5549,7 +5621,7 @@ function sessionReceiptLines(table,list,disc,pay){
  lines.push({d:true},{t:PT("小计","Subtotal","Subjumlah","துணை மொத்தம்")+"  RM "+subtotal.toFixed(2),s:28});
  if(d2>0)lines.push({t:PT("套餐优惠","Set Discount","Diskaun Set","செட் தள்ளுபடி")+" -RM "+d2.toFixed(2),s:28});
  if(manualD>0)lines.push({t:PT("折扣","Discount","Diskaun","")+(extraO.discountReason?" ("+extraO.discountReason+")":"")+" -RM "+manualD.toFixed(2),s:28});
- if(memberD>0)lines.push({t:PT("会员折扣","Member Discount","Diskaun Ahli","")+(o.memberRate?pctText(o.memberRate):"")+" -RM "+memberD.toFixed(2),s:28});
+ if(memberD>0)lines.push({t:(o.memberBirthday?PT("生日折扣","Birthday Discount","Diskaun Hari Lahir",""):PT("会员折扣","Member Discount","Diskaun Ahli",""))+(o.memberRate?pctText(o.memberRate):"")+" -RM "+memberD.toFixed(2),s:28});
  if(redeemD>0)lines.push({t:PT("积分抵扣","Points Redeemed","Mata Ditebus","")+" -RM "+redeemD.toFixed(2),s:28});
  if(tc.svc>0)lines.push({t:PT("服务费 ","Service Charge ","Caj Perkhidmatan ","")+pctText(tc.svcRate)+"  RM "+tc.svc.toFixed(2),s:28});
  if(tc.tax>0)lines.push({t:"SST "+pctText(tc.rate)+"  RM "+tc.tax.toFixed(2),s:28});
@@ -5724,7 +5796,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.120';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.121';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
