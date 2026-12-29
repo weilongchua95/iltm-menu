@@ -86,11 +86,11 @@ nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;tran
 .setRow .tx{flex:1;min-width:0}
 .setRow .ds{display:block;font-size:11px;color:#64748b;font-weight:600;margin-top:2px;line-height:1.4}
 .setRow.danger{color:#b91c1c}.setRow .go{color:#94a3b8;flex-shrink:0}
-.langBtn{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e5e7eb;border-radius:13px;padding:13px 14px;margin-bottom:10px;font-weight:900;font-size:14px;color:#0B57D0}.langModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}.langCard{background:#fff;border-radius:18px;padding:14px;width:min(360px,100%);box-shadow:0 18px 50px rgba(0,0,0,.3)}.langCard h3{margin:2px 4px 10px;color:#0B57D0;font-size:16px}.langCard button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 12px;border-radius:12px;background:#F6F1E3;margin:6px 0;font-weight:900;font-size:15px;color:#1F2937}.langCard button.on{background:#0B57D0;color:#fff}.switch{position:relative;width:54px;height:30px;border-radius:999px;background:#cbd5e1;flex-shrink:0;transition:.2s}.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}.switch.on{background:#C8376D}.switch.on:after{left:27px}
+.langBtn{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e5e7eb;border-radius:13px;padding:13px 14px;margin-bottom:10px;font-weight:900;font-size:14px;color:#0B57D0}.langModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}.langCard{background:#fff;border-radius:18px;padding:14px;width:min(360px,100%);box-shadow:0 18px 50px rgba(0,0,0,.3)}.langCard h3{margin:2px 4px 10px;color:#0B57D0;font-size:16px}.langCard button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 12px;border-radius:12px;background:#F6F1E3;margin:6px 0;font-weight:900;font-size:15px;color:#1F2937}.langCard button.on{background:#0B57D0;color:#fff}.switch{position:relative;width:54px;height:30px;border-radius:999px;background:#cbd5e1;flex-shrink:0;transition:.2s}.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}.switch.on{background:#C8376D}.switch.on:after{left:27px}
 .musicBtns{display:flex;gap:6px;flex-shrink:0}
 .musicBtns button{padding:9px 13px;border-radius:10px;font-size:13px;font-weight:900;white-space:nowrap;background:#C8376D;color:#fff}
 .musicBtns button.stop{background:#f1f5f9;color:#475569}
-#cfModal{display:none;position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:24px}
+#cfModal{display:none;position:fixed;inset:0;z-index:121;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:24px}
 .cfBox{background:#fff;border-radius:18px;max-width:380px;width:100%;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .cfBox .cfT{font-size:16px;font-weight:900;color:#1F2937}
 .cfBox .cfM{font-size:13px;color:#475569;line-height:1.55;margin:9px 0 16px}
@@ -762,9 +762,9 @@ body[data-theme="black"] .setBig,body[data-theme="black"] .chip,body[data-theme=
 .setGroupCard.secCard .setGroupHead{margin-bottom:6px;gap:7px}.setGroupCard.secCard .setGroupHead h3{font-size:17px}
 .setGroupCard.secCard .secHeadIc{font-size:22px!important}.setGroupCard.secCard .setGroupX{width:36px;height:36px;font-size:18px}
 #sysCard.secSys{max-height:calc(100dvh - 16px);overflow:hidden;padding:10px}
-/* v1.0.136 settings cleanup (Chua 29 Dec): every settings sub-page same card,
+/* v1.0.137 settings cleanup (Chua 29 Dec): every settings sub-page same card,
    same head, same rows - clean, simple, easy to read, not another world */
-.setCatT{font-size:14px;font-weight:900;color:#0B57D0;margin:14px 2px 6px}
+.setCatT{display:flex;width:100%;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0B57D0,#2563eb);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:900;margin:10px 0 6px;text-align:left}.setCatT .go{transition:transform .18s ease}.setCatT[aria-expanded="true"] .go{transform:rotate(90deg)}
 .setCatT:first-child{margin-top:2px}
 .taxCard,.raCard,.historyCard,.langCard{background:#f6f8fc;border:0;border-radius:20px;width:min(620px,96vw);max-height:94vh;overflow-y:auto;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#1F2937}
 body.posMode .taxCard,body.posMode .raCard,body.posMode .historyCard,body.posMode .langCard{background:#101827;color:#e5eaf3}
@@ -1215,7 +1215,7 @@ if(cart&&!Array.isArray(cart))cart=Object.keys(cart).map(id=>({id,qty:cart[id],o
 if(!Array.isArray(cart))cart=[];
 cart=cart.filter(x=>x&&ids.includes(x.id)&&x.qty>0).map(x=>({id:x.id,qty:Math.floor(x.qty),opts:cleanOpts(x.opts,x.id),dishNote:cleanDishNote(x.dishNote)}));
 Object.keys(prices).forEach(id=>{if(!ids.includes(id)||!(prices[id]>0))delete prices[id]});
-/* v1.0.136 price adjustment: every dish + every priced option in one place.
+/* v1.0.137 price adjustment: every dish + every priced option in one place.
    optPrices keys: "group=value"; drink toppings split large/small;
    special:brownsugarSmall = F001 small-cup adjustment (default -1). */
 function priceOptionItems(){const items=[];
@@ -1481,7 +1481,8 @@ function doConfirm(){const f=cfFn;closeConfirm();if(f)f()}
 function setRow(ic,title,desc,onclick,danger){return `<button class="setRow${danger?" danger":""}" onclick="${onclick}"><span class="ic">${ic}</span><span class="tx">${title}<span class="ds">${desc}</span></span><span class="go">›</span></button>`}
 /* Settings sections collapsed into buttons (v1.0.54): default closed, tap to expand/collapse.
    State lives outside renderSettings so re-renders (printer scan, sold-out toggle) keep it open. */
-let settingsOpen={printer:false,soldout:false,about:false,orientation:false};
+let settingsOpen={printer:false,soldout:false,about:false,orientation:false,catDisplay:true,catPrices:false,catOrders:false,catSystem:false,catAbout:false};
+function toggleSetCat(k){settingsOpen[k]=!settingsOpen[k];renderSettingsGroup()}
 function toggleSettingsSection(k){settingsOpen[k]=!settingsOpen[k];renderSettings();}
 function collapseRow(ic,title,desc,k){const open=!!settingsOpen[k];return `<button class="setRow" aria-expanded="${open}" onclick="toggleSettingsSection('${k}')"><span class="ic">${ic}</span><span class="tx">${title}<span class="ds" id="${k}SectionDesc">${desc}</span></span><span class="go collapseGo">›</span></button>`}
 let musicPlaying=false;
@@ -1536,14 +1537,14 @@ const HISTORY_ENTRIES=[
 {date:"2026年12月25日下午",title:"QR 打密码才显示",story:"伟龙把自己的 Touch 'n Go 和 Maybank 收款码放进来，又说：点 QR 的时候加个密码，打开密码才可以显示；要撤掉或者隐蔽，也要有一个按钮。于是 DuitNow、Touch 'n Go、Maybank 三个商家码全部加密码门：第一次先设定 QR 密码，之后点付款先打密码，密码对了才亮码给顾客扫，眼睛可以看/藏密码；设置里可以改密码、拿掉密码、一键隐藏全部 QR，或者撤掉全部 QR 图。码只存在这台手机，不写死在公开版里。"},
 {date:"2026年12月25日晚上",title:"会员记录不能不见",story:"伟龙昨天用会员登录有记录，今天打同一个号码却查不到。他说会员记录不能这样不见。于是电话号码统一认法：012 开头、+60 开头、0060 开头都认成同一个人；云端暂时连不上时，不再误判成没注册，会请客人再点一次查找；云端读不到的时候，系统绝不覆盖会员名单；新注册先存在手机里，云端恢复就自动补上去。会员的记录，要留得住。"},
 {date:"2026年12月26日早上",title:"QR 图要放得进去",story:"伟龙设定了 QR 密码，点 DuitNow、Touch 'n Go、Maybank 却跑不出收款码，设置里三张图都写还没放。他说这个使用不了。查出来是 APP 里点「放 / 换 QR 图」根本不会跳相册选图——图从来没有放进去，密码对了也没有图可以显示。于是 APP 补上选图，相册选好自动压缩保存，存不下会老实说没有保存成功；设置里放好会写 ✅ 已放好；结账没放图会直接带去设置放图；密码对了，收款码全屏大大个亮出来给顾客扫。码还是只存在他自己的手机，不写死在公开版里。"},
-{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月27日晚上",title:"点付款就付款，点刷卡就出单",story:"伟龙看着结账页说：加入付款应该不用加个加入，直接付款两个字就好了，然后一点就付款了。或者我一点付款，就是刚刚好那个价钱就付款了；如果是我点其他的50块还是打别的号码，可能顾客给43，我自己打43，然后再按付款就进去。那个刷卡我点刷卡它不会自己出单，应该点刷卡它自己出单的，因为这个没有NFC功能，就类似付款这样直接点就直接进单了。这个只是一个模拟付款，没有真实收到的，但是我们也是要做的最好。于是按钮只写付款：没打数目点付款就是刚刚好付清出单；点RM10/20/50/100或者自己打数目再点付款，现金找零自动算，付清同一 tap 出柜台收据清桌；打少过应收就是分单付款，剩下的继续付。点刷卡、电子钱包不用再点别的，直接付刚刚好、自动出单清桌——这是模拟付款，没有NFC、不会真的扣钱，但流程做到跟真的收银机一样顺。QR照旧先亮商家码给顾客扫，看到钱到了点付款确认。他又说：不对，刚刚那个按钮好像是没有作用的，要拉到最下面才是的。于是付款按钮定在结账页最下面一直看得到，不用拉下去找，点下去马上付款出单；下面重复的完成按钮拿掉，只剩一个付款。"},{date:"2026年12月27日晚上",title:"打印点一下，选哪一张",story:"伟龙看着柜台页说：我的意思是一进单就是一样两张单这样子一张单出，但是是分开打，然后这个按钮你可以点一下，可以分两个吗？就是点一下，我有两个选择，一个是厨房的，一个是确认单。于是新订单进单照旧自动分开印两张，一张一张出：先厨房单，后顾客确认单。柜台那个打印按钮改成点一下跳出选择：打印厨房单只印厨房那张，打印确认单只印确认那张，也可以两张都打印。旧的分开打印和重打两个按钮合成一个打印，不再重复、不用猜按哪个。"},{date:"2026年12月27日晚上",title:"单卡住要能救，作废不用猜密码",story:"伟龙截图说：这里有 bug，我打到 46.4，应该是不能给我进才对的，然后他给我进，单就卡在这里也不能点进去，也不能结账。查出来：应收 RM53.82，打 RM46.40 是还没付清，本来就不能结账完成；但关掉再开结账，刚打的钱会被清掉，按钮又可能被卡住状态挡着，看起来整张单死掉。于是打不够钱会讲清还差多少、不能结账、继续付剩下的；已打的钱关掉再开还在；结账按钮有单就按得到，卡住状态自己过期，结账出错单还在可以再试。他又点作废这道，跳出要经理密码，说：点错的经理密码又打不到，要打什么密码，又没有设置过。于是没设置过经理密码就不用打密码，也没有藏着的默认密码锁人；自己在设置设了经理密码后才要打。作废、整桌作废、退款都改成应用里面中文弹窗选原因，不再跳难看的浏览器小窗。"},{date:"2026年12月27日晚上",title:"付清了就结账，不再卡单",story:"伟龙截图 A05 应收 RM50.60、已付 RM50.60、还差 RM0.00，说：这个按钮我按了刷卡，它显示有刷卡问题，打不进去，应该是点刷卡就直接进单，就是出单结账了；打现金，现金刚刚好，打了过后应该是点现金，然后过后刚刚好。又截图说：上一张单就一直卡着在那边，现金 RM100、找零 RM49.40、已付付清了，画面还跳结账没完成。查出来：旧结账把会员积分、打印、云端、画面全部绑在一起，任何一个出错，整张已付清的单就退回去卡在弹窗里。于是付清先在本机结账清桌关弹窗，打印、云端、会员积分出错都不可以挡结账，收据没印出就去订单记录重打。点刷卡、电子钱包直接出单结账；现金点刚好，或者打好数目再点现金，找零算好直接结账。已付清卡住的单，更新后打开或点结账自己救回来完成，不会重复收钱。付清了，就是结账了。"},{date:"2026年12月27日晚上",title:"经理密码拿掉，作废直接打",story:"伟龙说：经理密码去除掉，不要，就打作废这一道；钱少了应该是自然就可以打单了。于是经理密码整套拿掉：设置里没有了，结账折扣不用打，作废这道、整桌作废、退款都不用打密码，选个原因确认就直接做。作废后总钱马上重新算，钱少了照样自然结账、出单、打印，不会卡。以前存过的经理密码，更新后也会自己清掉。"},{date:"2026年12月29日",title:"鸡排的粉和辣度写清楚，焖面可以不辣",story:"伟龙看着 B001 鸡排卤肉饭详情，圈起口味粉和辣度说：把那个鸡排口味粉写清楚一点，然后还有那个鸡排辣度重新写过那个字；又补一句：不止啊，有鸡排的都要改。于是所有有鸡排的菜，口味粉改写鸡排口味粉、辣度改写鸡排辣度，标题放大写清楚，一眼就知道是鸡排的粉、鸡排的辣度。他又看 B002 香辣卤鸡肉焖面说要加不辣的选择：于是焖面加辣度选择，辣和不辣自己选，默认还是辣，不吃辣的客人点不辣，价钱一样。写清楚，客人就不会选错。"},{date:"2026年12月29日",title:"精选每天换，价钱一处改",story:"伟龙看菜单截图逐样讲：B005 铁板肥牛面、B006 香炸鸡排辣椒面、B007 铁板肥牛饭、B008 铁板葱油鸡排盖饭，酱汁不要三杯酱和葱油酱（B005、B007 留特调、姜葱、辣椒；B006、B008 留姜葱、辣椒），介绍一起改。左边分类不要全部，改精选，每天按日期自动随机选几道，不是全部菜。E001 芋圆仙草黑糖沙冰先选加不加冰淇淋（现有价钱 RM3.00），再选现在上还是饭后上。茶饮配料伟龙讲清：配料另外加钱、没有包括，一杯奶茶就是那个价钱，要加珍珠等料就加钱。于是拿掉以前选一个免费配料，每样配料都收费，大杯每样 +RM3.00、小杯每样 +RM2.00，不选就不加钱。最后伟龙说可以实行了，并要一个价格调整页：全部菜、加鸡蛋、冰淇淋、茶饮加料大杯小杯的价钱都在一处改，改好自动保存，菜单、购物车、收据、柜台马上跟新价钱。"},{date:"2026年12月29日",title:"精选有鸡排有水，甜品都可加冰淇淋",story:"伟龙看精选截图说：这些没有的东西就不要加上去精选。又讲清精选组合：要有鸡排和主食和小吃跟一杯水这样子随机，其他的再加，要每次都不同、每天都不同。于是每日精选固定有鸡排、主食、小吃、茶饮各一样随机，再补其他到八道；已售完的自动跳过、补别道，每天换、尽量不跟昨天一样。甜品他又说：这些甜品都可以加冰淇淋，选了加冰淇淋才选现在上还是饭后上；E002 本身有冰淇淋，有些人要吃两颗，所以多一个选择给人家——就是跟其他甜品一样多一个加冰淇淋选择。于是 E001、E002、E003 全部先选加不加冰淇淋（+RM3.00，价格调整可改），再选现在上/饭后上。"},{date:"2026年12月29日",title:"设置归类，重复拿掉",story:"伟龙打开设置「其他」说这里很乱，可以全部归类；又看设置大按钮说点进去好像另外一个世界，要全部统一，干净、简单、容易看；最后讲清：重复按钮一点进去画面一样，就不要再加进去，只留一个。于是「其他」分成显示、价钱、订单、系统、关于五类；主题、扫码开关、打印机、收费和提醒、其他点进去全部同一个样子；价格调整只留「其他→价钱」一处，恢复默认价钱只留一处，扫码开关只留设置一处。功能一个没少，找东西一眼就到。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
+{date:"2026年12月27日",title:"打号码，没有就自动注册",story:"伟龙自己扫码试会员登录，打了号码却找不到自己的会员。他说：第一，我的会员找不到；第二，能直接打入号码，如果找不到那个号码，自动注册一个新会员给人家。查出来是页面在后台确认扫码开关时会重画登录卡，把刚打好的号码清掉，系统读到空号码就说太短。于是打好的号码不会再被清掉，012、+60、0060、不打0、新加坡8位和+65都认同一个人；有会员直接登录，没有会员当场自动注册，不用填名字、不用等。会员登录，就这么简单。"},{date:"2026年12月27日下午",title:"新户口要填名字和生日",story:"伟龙试了自动注册，说：新的号码没有注册的，应该是显示你是新的户口，打名字、打生日还是之类的资料。于是新号码不再悄悄自动注册：系统先显示新会员注册表，填名字和生日，注册并登录；名字和生日跟电话号码一起保存在云端会员记录里，员工会员名单看得到。老会员打号码照样直接登录，不用填表。"},{date:"2026年12月27日傍晚",title:"会员要能删除",story:"伟龙用几个号码试注册，会员名单多了几个测试会员，他问：会员为什么没有的删除？于是员工会员名单每张卡加了红色删除按钮，点下去先确认名字和号码，删除后本机和云端记录一起没有，换手机刷新也不会自己回来；同一个号码再来，会当新户口重新填名字和生日注册。伟龙又讲清会员流程：打号码进去，是会员就直接进入，里面有折扣就扣折扣、没有就按规则走；没有会员就跳一个窗口说你是新会员、要创造会员才可以，填名字和生日；生日当天送15%折扣。于是老会员打号码直接进（不用再点是我），新号码跳注册窗口，生日当天自动15%（比其他折扣高才用生日折扣），购物车、结账和收据都写明生日折扣。"},{date:"2026年12月27日傍晚",title:"分类定在左手边",story:"tm yiyin 看了客人扫码菜单，圈起上面一排分类说：这个 category 它没有固定着，往下滑它就不见了，可以像我们现在台妹的 app，category 定在左手边？伟龙把意见转过来。于是分类改成左边一排定住不动：全部、招牌大鸡排、特色推荐、全天早餐、台式小吃、甜品、台式茶饮，往下滑菜它都还在；右边全部菜按分类排好，点左边哪一类就跳去那一类，滑到哪一类左边就亮哪一类。搜索也定在上面，不用滑回去找。点餐不用再找分类在哪里。"},{date:"2026年12月27日晚上",title:"菜单小一点，介绍点开才看",story:"伟龙看了分类定在左手边的新菜单，说：左边那个固定的按钮稍微小小小小小一点，有点影响菜单的观感；菜单稍微缩小，那个介绍食物的可以隐藏起来，点进去顾客就可以看得到。于是左边分类栏收窄一点点，菜卡只留照片、编号名字、价钱和加减数量，介绍、标签和选项说明收起来——点菜卡进去，完整介绍、选项、价钱和数量都在里面。菜单清爽了，想看介绍点一下就有。伟龙又说英文副标题不用放：客人选什么语言，翻译就会显示什么语言。于是卡上英文小字拿掉，菜名跟客人选的语言走，选英文就显示英文名。他还说教人家怎样点餐，也是点进去过后就有的看了——于是详情里加了怎样点餐：先选口味粉、辣度、要不要剪这些选项，选数量，再点加入订单；甜品会提醒可以选现在上或饭后上。卡片还是干干净净。"},{date:"2026年12月27日晚上",title:"详情小一点，选择大一点",story:"伟龙点开香炸鸡排详情截图说：照片与文字可以再缩小吗？你看选择那边多小的范围呀？已经占据了3/4。于是详情照片压成短短一幅，名字、编号、价钱排一行，介绍最多两行，怎样点餐缩成一行：选口味粉、辣度、要不要剪，选数量，加入订单。下面的选择区拿到大部分地方，口味粉、辣度、要不要剪不用一直往下滑才选得到，数量和加入订单定在最下面随时按得到。选项下面的英文小字也拿掉，客人选什么语言就显示什么语言。选择，就是要选得舒服。"},{date:"2026年12月27日晚上",title:"游客条小小个就好",story:"伟龙看着客人菜单上面那条游客点餐说：那个游客的太占位置了，小小个的就可以吗？于是游客和会员那条缩成小小一行：游客只写游客点餐，会员写名字、积分、打码号码和折扣，生日当天写生日折扣；换账号/退出按钮也变小。功能一个没少，省下来的地方全部还给菜单，菜看得更多。"},{date:"2026年12月27日晚上",title:"标题要看得清楚",story:"tm yiyin 看客人菜单说：这些标题不是很清楚；这些文字部分看着页面比较乱，也可以移除，顾客点进去就知道需要选择了，对吗？伟龙转发时说：他圈起来那个红色那个注意一下，看有什么颜色会比较明显一点，也不可以破坏整体的美感。于是特别精选、招牌大鸡排这些分类标题改成深蓝到粉红的渐变条，白色粗字，英文小牌白底粉字，在蓝粉底上清清楚楚，又不破坏整体好看。菜卡的介绍文字之前已经收起来了，点进去详情才看得到需要选择什么，页面保持干净。"},{date:"2026年12月27日晚上",title:"订单页下面回到菜单",story:"tm yiyin 看订单页说：这里可以留左上角是我的订单，然后下面改成回到菜单？伟龙转发过来。于是客人订单页左上角我的订单照留，底部浮动按钮在订单页变成回到菜单，点一下直接回菜单继续点菜；菜单页还是原来的菜单按钮，员工的菜单入口完全不动。"},{date:"2026年12月27日晚上",title:"会员条只在订单页",story:"伟龙看着菜单上面那条会员名字、积分、号码和折扣说：左边那个会员的不要写在上面，还有游客的，我的订单那边显示就好，那个点菜的不需要显示。于是点菜页不再显示会员/游客条，菜单干干净净；我的订单页才显示小小一行，换账号和退出也在那边。会员折扣照样自动扣，不用摆在上面。"},{date:"2026年12月27日晚上",title:"超值套餐拿掉",story:"伟龙说把超值套餐主食配饮料只需 RM 7.90 那个拿掉。于是菜单上那条横幅没有了，主食配饮料也不再自动算套餐价，全部照正常价钱；会员折扣和生日15%折扣照旧，不受影响。"},{date:"2026年12月27日晚上",title:"两张单同时印",story:"伟龙说打印纸还要分多一个：顾客确认单过后柜台会先收到一个收据，跟厨房同时；但是我没有这么多打印纸，所以同时印出是一个按钮，顾客可以知道自己点什么，旁边有一个小四方格，点餐员上餐了会在那个菜那边打勾。于是新订单自动一个按钮同时印两张连在一起：先印厨房单（大字菜名选择），再印顾客确认单（每道菜旁边☐小方格，上菜打勾），两张同时出来。中间有剪线，撕开分给顾客和厨房，不用分两次印、省纸。伟龙又讲清：柜台收据是等顾客要付款的时候才打印，不用同时发出——所以柜台收据只在结账付款时印。订单记录也能单独补打确认单，或分开打印两张。"},{date:"2026年12月27日晚上",title:"确认单简单，分开两张",story:"伟龙看了确认单样板说：不用价格，也不用那些粉，就名字还有四方格，小小的右手边。于是顾客确认单只剩桌号、单号和菜名，每道菜右边一个小☐，上菜打勾；价格、口味粉、辣度、要不要剪都不写在确认单上（厨房单照样有选择）。他又讲清：厨房单不用连接在一起要分开的，确认单是确认单，厨房单是厨房单。于是一个按钮还是同时触发，但分开印两张：先出厨房单，再出顾客确认单，两张不连在一起。柜台收据照旧等顾客付款时才印。"},{date:"2026年12月27日晚上",title:"打印字粗细可以调",story:"伟龙印了厨房单拍照说：那些菜单还是什么单都好，可以调整粗细吗？这个好像字有点粗，所以打印出来没有这样清楚，就是这个粗细是单独的，可以调整这个字形的粗细有多粗。于是设置调整收据里加了打印字粗细，五级分开调：最细、细、中、粗、特粗，默认细，比之前清楚；厨房单、顾客确认单、柜台收据全部跟这个粗细，测试打印也照新粗细印，调好保存在这台机。字多粗，自己说了算。"},{date:"2026年12月27日晚上",title:"点付款就付款，点刷卡就出单",story:"伟龙看着结账页说：加入付款应该不用加个加入，直接付款两个字就好了，然后一点就付款了。或者我一点付款，就是刚刚好那个价钱就付款了；如果是我点其他的50块还是打别的号码，可能顾客给43，我自己打43，然后再按付款就进去。那个刷卡我点刷卡它不会自己出单，应该点刷卡它自己出单的，因为这个没有NFC功能，就类似付款这样直接点就直接进单了。这个只是一个模拟付款，没有真实收到的，但是我们也是要做的最好。于是按钮只写付款：没打数目点付款就是刚刚好付清出单；点RM10/20/50/100或者自己打数目再点付款，现金找零自动算，付清同一 tap 出柜台收据清桌；打少过应收就是分单付款，剩下的继续付。点刷卡、电子钱包不用再点别的，直接付刚刚好、自动出单清桌——这是模拟付款，没有NFC、不会真的扣钱，但流程做到跟真的收银机一样顺。QR照旧先亮商家码给顾客扫，看到钱到了点付款确认。他又说：不对，刚刚那个按钮好像是没有作用的，要拉到最下面才是的。于是付款按钮定在结账页最下面一直看得到，不用拉下去找，点下去马上付款出单；下面重复的完成按钮拿掉，只剩一个付款。"},{date:"2026年12月27日晚上",title:"打印点一下，选哪一张",story:"伟龙看着柜台页说：我的意思是一进单就是一样两张单这样子一张单出，但是是分开打，然后这个按钮你可以点一下，可以分两个吗？就是点一下，我有两个选择，一个是厨房的，一个是确认单。于是新订单进单照旧自动分开印两张，一张一张出：先厨房单，后顾客确认单。柜台那个打印按钮改成点一下跳出选择：打印厨房单只印厨房那张，打印确认单只印确认那张，也可以两张都打印。旧的分开打印和重打两个按钮合成一个打印，不再重复、不用猜按哪个。"},{date:"2026年12月27日晚上",title:"单卡住要能救，作废不用猜密码",story:"伟龙截图说：这里有 bug，我打到 46.4，应该是不能给我进才对的，然后他给我进，单就卡在这里也不能点进去，也不能结账。查出来：应收 RM53.82，打 RM46.40 是还没付清，本来就不能结账完成；但关掉再开结账，刚打的钱会被清掉，按钮又可能被卡住状态挡着，看起来整张单死掉。于是打不够钱会讲清还差多少、不能结账、继续付剩下的；已打的钱关掉再开还在；结账按钮有单就按得到，卡住状态自己过期，结账出错单还在可以再试。他又点作废这道，跳出要经理密码，说：点错的经理密码又打不到，要打什么密码，又没有设置过。于是没设置过经理密码就不用打密码，也没有藏着的默认密码锁人；自己在设置设了经理密码后才要打。作废、整桌作废、退款都改成应用里面中文弹窗选原因，不再跳难看的浏览器小窗。"},{date:"2026年12月27日晚上",title:"付清了就结账，不再卡单",story:"伟龙截图 A05 应收 RM50.60、已付 RM50.60、还差 RM0.00，说：这个按钮我按了刷卡，它显示有刷卡问题，打不进去，应该是点刷卡就直接进单，就是出单结账了；打现金，现金刚刚好，打了过后应该是点现金，然后过后刚刚好。又截图说：上一张单就一直卡着在那边，现金 RM100、找零 RM49.40、已付付清了，画面还跳结账没完成。查出来：旧结账把会员积分、打印、云端、画面全部绑在一起，任何一个出错，整张已付清的单就退回去卡在弹窗里。于是付清先在本机结账清桌关弹窗，打印、云端、会员积分出错都不可以挡结账，收据没印出就去订单记录重打。点刷卡、电子钱包直接出单结账；现金点刚好，或者打好数目再点现金，找零算好直接结账。已付清卡住的单，更新后打开或点结账自己救回来完成，不会重复收钱。付清了，就是结账了。"},{date:"2026年12月27日晚上",title:"经理密码拿掉，作废直接打",story:"伟龙说：经理密码去除掉，不要，就打作废这一道；钱少了应该是自然就可以打单了。于是经理密码整套拿掉：设置里没有了，结账折扣不用打，作废这道、整桌作废、退款都不用打密码，选个原因确认就直接做。作废后总钱马上重新算，钱少了照样自然结账、出单、打印，不会卡。以前存过的经理密码，更新后也会自己清掉。"},{date:"2026年12月29日",title:"鸡排的粉和辣度写清楚，焖面可以不辣",story:"伟龙看着 B001 鸡排卤肉饭详情，圈起口味粉和辣度说：把那个鸡排口味粉写清楚一点，然后还有那个鸡排辣度重新写过那个字；又补一句：不止啊，有鸡排的都要改。于是所有有鸡排的菜，口味粉改写鸡排口味粉、辣度改写鸡排辣度，标题放大写清楚，一眼就知道是鸡排的粉、鸡排的辣度。他又看 B002 香辣卤鸡肉焖面说要加不辣的选择：于是焖面加辣度选择，辣和不辣自己选，默认还是辣，不吃辣的客人点不辣，价钱一样。写清楚，客人就不会选错。"},{date:"2026年12月29日",title:"精选每天换，价钱一处改",story:"伟龙看菜单截图逐样讲：B005 铁板肥牛面、B006 香炸鸡排辣椒面、B007 铁板肥牛饭、B008 铁板葱油鸡排盖饭，酱汁不要三杯酱和葱油酱（B005、B007 留特调、姜葱、辣椒；B006、B008 留姜葱、辣椒），介绍一起改。左边分类不要全部，改精选，每天按日期自动随机选几道，不是全部菜。E001 芋圆仙草黑糖沙冰先选加不加冰淇淋（现有价钱 RM3.00），再选现在上还是饭后上。茶饮配料伟龙讲清：配料另外加钱、没有包括，一杯奶茶就是那个价钱，要加珍珠等料就加钱。于是拿掉以前选一个免费配料，每样配料都收费，大杯每样 +RM3.00、小杯每样 +RM2.00，不选就不加钱。最后伟龙说可以实行了，并要一个价格调整页：全部菜、加鸡蛋、冰淇淋、茶饮加料大杯小杯的价钱都在一处改，改好自动保存，菜单、购物车、收据、柜台马上跟新价钱。"},{date:"2026年12月29日",title:"精选有鸡排有水，甜品都可加冰淇淋",story:"伟龙看精选截图说：这些没有的东西就不要加上去精选。又讲清精选组合：要有鸡排和主食和小吃跟一杯水这样子随机，其他的再加，要每次都不同、每天都不同。于是每日精选固定有鸡排、主食、小吃、茶饮各一样随机，再补其他到八道；已售完的自动跳过、补别道，每天换、尽量不跟昨天一样。甜品他又说：这些甜品都可以加冰淇淋，选了加冰淇淋才选现在上还是饭后上；E002 本身有冰淇淋，有些人要吃两颗，所以多一个选择给人家——就是跟其他甜品一样多一个加冰淇淋选择。于是 E001、E002、E003 全部先选加不加冰淇淋（+RM3.00，价格调整可改），再选现在上/饭后上。"},{date:"2026年12月29日",title:"设置归类，重复拿掉",story:"伟龙打开设置「其他」说这里很乱，可以全部归类；又看设置大按钮说点进去好像另外一个世界，要全部统一，干净、简单、容易看；最后讲清：重复按钮一点进去画面一样，就不要再加进去，只留一个。于是「其他」分成显示、价钱、订单、系统、关于五类；主题、扫码开关、打印机、收费和提醒、其他点进去全部同一个样子；价格调整只留「其他→价钱」一处，恢复默认价钱只留一处，扫码开关只留设置一处。功能一个没少，找东西一眼就到。"},{date:"2026年12月29日",title:"语言点得到，分类可伸缩",story:"伟龙打开设置其他点语言，说刚刚点语言无法选择。查出来语言选择窗开在设置窗后面，被挡住看不见；清空、恢复的确认窗也一样。于是语言窗和确认窗都提到设置窗前面，点语言马上跳出简体、繁體、English、Bahasa Melayu、தமிழ்给人家选。他又说蓝色分类字可以做成一个按钮，一点开它可以伸缩，不然这样子很乱。于是显示、价钱、订单、系统、关于五类都变成蓝色按钮，点开才伸出里面的按钮，再点收起，页面干净了。"},{date:"2026年12月29日",title:"每天的钱分开算，记录留7天",story:"伟龙打开关店对账说：今天都没有收到单，为什么还是显示67块，还是之前没有接上到他还留到现在？又说比如今天结账的，这7天都没有一个保留的地方，今天一整天的钱和结账记录都没有。查出来旧单清桌时间被写成今天，混进今天。于是每张单按原本付款/下单那天算，27号的RM67.85只算27号，今天只算今天；关店对账下面加每日结账记录，保留7天，每天日期、几桌、总共收了、现金刷卡电子钱包和QR各收多少都看得到，没按关店也有记录。"},{date:"2026年12月25日",title:"故事继续写",story:"从一张菜单，到一台 POS 机，到一个完完整整的餐厅系统。每一个想法都来自伟龙在店里真真实实看到的问题。以后每一次更新，这里都会多一行——把想法记下来，把日子记下来。WL偉龍工作室™"}];
 function historyHtml(){
  return `<div class="historyBox"><h3>📖 ${L("历史故事","Our Story")}</h3>
  <div class="historyIntro">${L("这个系统每一个想法，都来自 Chua Wei Loong（伟龙）在店里看到的问题。按日期记下来，以后每一次更新，这里都会多一行。","Every idea in this system came from Chua Wei Loong seeing real problems in the store. Dated here; every future update adds a line.")}</div>`
  +HISTORY_ENTRIES.map(e=>`<div class="histItem"><div class="histDate">${esc(e.date)}</div><div class="histTitle">${esc(e.title)}</div><div class="histStory">${esc(e.story)}</div></div>`).join("")
  +`</div>`}
 function legalHtml(){const d=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
-return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.136</div></div></div>`
+return `<div class="legalBox"><div class="aboutRow"><img src="img/wl-logo.jpg" alt="WL偉龍工作室™"><div><b style="font-size:14px;color:#0B57D0">${L("关于 · WL偉龍工作室™出品","About · by WL Weilong Studio")}</b><div style="font-size:11px;color:#64748b">${L("本应用由 WL偉龍工作室开发。菜单、价钱与做法以门店最新公布为准。","Developed by WL Weilong Studio. Menu, prices and methods follow the store's latest notice.")} · v1.0.137</div></div></div>`
 +d(L("隐私政策","Privacy Policy"),L("本应用只保存点单所需资料：桌号/取餐方式、菜品、选项、备注、订单状态、售完与价钱设置。资料保存在本机，并同步到云端订单系统供厨房与柜台处理订单。我们不出售个人资料。请勿在备注填写身份证、银行卡等敏感资料。","This app stores only ordering data: table/pickup, dishes, options, notes, order status, sold-out and price settings, on this device and synced to the cloud order system for kitchen and counter use. We do not sell personal data. Do not put ID or bank card details in notes."))
 +d(L("服务条款","Terms of Service"),L("使用本应用即表示同意：下单前请核对菜品、选项、桌号与金额；订单送出后如需更改或取消，请直接联系门店工作人员。菜单图片仅供参考，实际出品以门店为准。内部 SOP 内容只供内部使用，未经许可不得外传。","By using this app you agree to check dishes, options, table and total before ordering; to change or cancel a sent order, contact store staff. Photos are for reference only. Internal SOP content is for internal use and must not be shared without permission."))
 +d(L("免责声明","Disclaimer"),L("本应用按现状提供。价钱、售完状态、做法与菜谱可能与门店实际有出入，其中参考做法/参考配比待正式 SOP 确认，不应当作正式标准。因网络、设备或第三方服务中断造成的订单延误、重复或遗失，工作室不承担由此产生的损失；有疑问请以门店现场确认为准。所有餐点不含猪肉及猪油的标示以门店公布为准，过敏人士请先向工作人员确认成分。","Provided as-is. Prices, sold-out status, methods and recipes may differ from the store; reference methods await official SOP confirmation. The studio is not liable for loss from network, device or third-party interruption; confirm with the store. Allergy sufferers should confirm ingredients with staff."))
@@ -1589,21 +1590,22 @@ function settingsGroupBody(k){const pc=Object.keys(prices).length+Object.keys(op
  if(k==="security")return qrSecuritySettingsHtml();
  if(k==="printer")return printerHtml()+setRow("🧾",T("调整收据","Adjust Receipt","Laraskan Resit","ரசீதை சரிசெய்"),T("厨房单/座号/菜名/选择/备注大小、字粗细、收据语言","Ticket sizes + weight + receipt language","Saiz resit + bahasa","அளவுகள் + மொழி"),"openReceiptAdjust()");
  if(k==="charge")return taxSettingsHtml()+qrPaySettingsHtml()+alertSettingsHtml();
- const cat=(t,en)=>`<div class="setCatT">${L(t,en)}</div>`;
- return cat("显示","Display")+setRow("🌐",L("语言 / Language","Language / 语言"),esc(LANG_NAMES[lang]||""),"openLangList()")+orientationHtml()+
+ const cat=(key,t,en)=>`<button class="setCatT" aria-expanded="${!!settingsOpen[key]}" onclick="toggleSetCat('${key}')"><span>${L(t,en)}</span><span class="go">›</span></button>`;
+ const sec=(key,html)=>settingsOpen[key]?`<div class="collapseBody">${html}</div>`:"";
+ return cat("catDisplay","显示","Display")+sec("catDisplay",setRow("🌐",L("语言 / Language","Language / 语言"),esc(LANG_NAMES[lang]||""),"openLangList()")+orientationHtml()+
  `<button class="setRow" id="musicToggleBtn" role="switch" aria-checked="${musicPlaying}" onclick="toggleMusic()"><span class="ic">🎵</span><span class="tx">${L("主题曲","Theme Song")}<span class="ds">${musicPlaying?L("播放中（循环）","Playing (loop)"):L("点播放才开始","Tap to play")}</span></span><span class="switch${musicPlaying?" on":""}"></span></button>`+
- setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()")+
- cat("价钱","Prices")+
+ setRow("📱",L("手机版 / 平板版","Phone / Tablet"),gateDevice==="tablet"?L("现在是平板版 · 点开重新选","Tablet layout · tap to re-choose"):L("现在是手机版 · 点开重新选","Phone layout · tap to re-choose"),"gateReset()"))+
+ cat("catPrices","价钱","Prices")+sec("catPrices",
  setRow("💰",L("价格调整","Price Adjustment"),L("全部菜和加料价钱一处改","All dish and add-on prices in one place"),"openSettingsGroup('prices')")+
- setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 项改过":L("全部是默认价","All default"),"settingsRestorePrices()",true)+
- cat("订单","Orders")+
+ setRow("💰",L("恢复默认价钱","Reset Prices"),pc?pc+" 项改过":L("全部是默认价","All default"),"settingsRestorePrices()",true))+
+ cat("catOrders","订单","Orders")+sec("catOrders",
  setRow("🧾",L("清空订单","Clear Order"),cartTotal()?cartTotal()+" 件":L("现在是空的","Empty now"),"settingsClearCart()",true)+
- setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true)+
- cat("系统","System")+
- setRow("🔄",L("检查更新","Check for Updates"),"v1.0.136","checkUpdate(true)")+
+ setRow("📋",L("清空出菜排单","Clear Kitchen Queue"),queue.length?queue.length+" 项":L("现在是空的","Empty now"),"settingsClearQueue()",true))+
+ cat("catSystem","系统","System")+sec("catSystem",
+ setRow("🔄",L("检查更新","Check for Updates"),"v1.0.137","checkUpdate(true)")+
  setRow("🔑",L("更换进入密码","Change Entry Password"),L("重新设定打密码进来的密码","Set a new entry password"),"gateChangePw()")+
- setRow("📖",L("恢复SOP默认","Reset SOP"),ec?ec+" 道菜改过":L("全部是默认内容","All default"),"settingsRestoreSop()",true)+
- cat("关于","About")+aboutSettingsHtml()}
+ setRow("📖",L("恢复SOP默认","Reset SOP"),ec?ec+" 道菜改过":L("全部是默认内容","All default"),"settingsRestoreSop()",true))+
+ cat("catAbout","关于","About")+sec("catAbout",aboutSettingsHtml())}
 function priceAdjustHtml(){const dishRows=CATS.map(cat=>`<div class="priceAdjT">${esc(L(cat,CAT_EN[cat]))}</div>`+sorted().filter(d=>d.cat===cat).map(d=>`<label class="priceAdjRow"><span class="tx">${codeTagHtml(d)} ${esc(nameOf(d))}<span class="ds">${esc(d.en)} · ${L("默认","Default")} RM${DEFAULT_PRICES[d.id].toFixed(2)}</span></span><span>RM</span><input type="number" inputmode="decimal" min="0" step="0.01" value="${priceOf(d.id).toFixed(2)}" data-dish-price="${d.id}" onchange="saveDishPriceAdjust(this)"></label>`).join("")).join("");
  const groups=[...new Set(priceOptionItems().map(x=>x.group))];
  const optRows=groups.map(g=>`<div class="priceAdjT">${esc(g)}</div>`+priceOptionItems().filter(x=>x.group===g).map(x=>{const v=Object.prototype.hasOwnProperty.call(optPrices,x.key)?optPrices[x.key]:x.def;return `<label class="priceAdjRow"><span class="tx">${esc(L(x.zh,x.en))}<span class="ds">${L("默认","Default")} RM${x.def.toFixed(2)}</span></span><span>RM</span><input type="number" inputmode="decimal" step="0.01" value="${v.toFixed(2)}" data-opt-price="${escAttr(x.key)}" onchange="saveOptPriceAdjust(this)"></label>`}).join("")).join("");
@@ -2520,7 +2522,7 @@ if(cat==="台式茶饮"){const _lg=[...new Set(OPT_GROUPS.drinkExtra.choices.map
 if(!h)h=`<div class="empty">${L("找不到这道菜","No dish found")}</div>`;
 }
 document.getElementById("menuList").innerHTML=h;
-document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.136`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
+document.getElementById("foot").innerHTML=`${L("所有餐点不含猪肉及猪油","All dishes contain no pork and no lard")} · v1.0.137`+((IS_WEB&&!isGuestMode())?`<br><br><a class="dlBtn" href="https://github.com/weilongchua95/iltm-menu/releases/latest/download/iltm-menu.apk">${L("📱 下载安卓APP","📱 Download Android App")}</a><br>${L("安卓手机点这里直接下载安装，iPhone直接用这个网页版","Android: tap to download and install. iPhone: use this web version.")}`:"");
 }
 /* queue */
 function renderQueueMeta(){renderBadges()}
@@ -3437,9 +3439,9 @@ function downloadText(name,text){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true}catch(e){
   toast("导出失败，请复制下面内容");return false}}
 function exportSalesCsv(){const today=localYmd(Date.now());
- return downloadText("sales-"+today+".csv",salesCsv(clearedSessions.filter(r=>localYmd(r.clearedAt)===today)))}
+ return downloadText("sales-"+today+".csv",salesCsv(clearedSessions.filter(r=>clearedDayKey(r)===today)))}
 function exportItemsCsv(){const today=localYmd(Date.now());
- return downloadText("items-"+today+".csv",itemsCsv(clearedSessions.filter(r=>localYmd(r.clearedAt)===today)))}
+ return downloadText("items-"+today+".csv",itemsCsv(clearedSessions.filter(r=>clearedDayKey(r)===today)))}
 function exportStockCsv(){return downloadText("stock-"+localYmd(Date.now())+".csv",stockCsv())}
 function exportEinvoiceCsv(){return downloadText("einvoice-"+localYmd(Date.now())+".csv",einvoiceCsv())}
 function backupJson(){
@@ -3700,7 +3702,7 @@ function renderSys(){
    </div>`}).join(""):`<div class="sysHint">现在没有订单</div>`)+`</div>`}
  else if(sysModule==="report"){
   const today=localYmd(Date.now());
-  const rows=clearedSessions.filter(r=>localYmd(r.clearedAt)===today);
+  const rows=clearedSessions.filter(r=>clearedDayKey(r)===today);
   body=posReportsHtml(rows)+`<div class="sysForm"><h4>💾 备份 / 恢复</h4>
    <button onclick="exportBackup()">⬇️ 导出备份 JSON</button>
    <textarea id="restoreText" placeholder="把备份 JSON 贴在这里恢复" rows="4"></textarea>
@@ -3996,7 +3998,7 @@ function recordOrderHistory(o,disc,status){
  saveOrderHistory()}
 function markHistoryCleared(oid){
  const r=orderHistory.find(x=>x.oid===oid);
- if(r){r.status="cleared";r.clearedAt=Date.now();saveOrderHistory()}
+ if(r){r.status="cleared";if(!r.clearedAt)r.clearedAt=((r.payments||[]).map(x=>x.at).filter(Boolean).sort()[0])||r.createdAt||Date.now();saveOrderHistory()}
  if(curTab==="counter")renderCounter()}
 function historyOrder(oid){return orderHistory.find(x=>x.oid===oid)||null}
 
@@ -4012,6 +4014,23 @@ if(!Array.isArray(clearedSessions))clearedSessions=[];
 function saveClearedSessions(){try{localStorage.setItem("iltm-cleared-sessions",JSON.stringify(clearedSessions.slice(-500)))}catch(e){}}
 function localYmd(ts){const d=new Date(ts||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function clearedSessionKey(no,table,ts){return localYmd(ts)+"|"+(no||"")+"|"+normTable(table)}
+/* v1.0.137 daily separation (Chua 29 Dec): a cleared record belongs to
+   its original payment/order date, never the day an old stuck order was
+   recovered/cleared again (RM67.85 from 27 Dec must not count on 29 Dec). */
+function clearedBusinessAt(r){if(!r)return Date.now();
+ const pays=(r.payments||[]).map(x=>Number(x.at)||0).filter(Boolean);
+ if(pays.length)return Math.min.apply(null,pays);
+ return r.createdAt||r.clearedAt||Date.now()}
+function clearedDayKey(r){return (r&&r.businessDate)||localYmd(clearedBusinessAt(r))}
+function clearedRowsForDate(date){return dedupeClearedList(clearedSessions.filter(r=>clearedDayKey(r)===date))}
+function dailyCloseRecords(days){
+ const out=[],today=new Date();today.setHours(12,0,0,0);
+ for(let i=0;i<(days||7);i++){const d=new Date(today);d.setDate(d.getDate()-i);
+  const date=localYmd(d.getTime()),rows=clearedRowsForDate(date);
+  const manual=dayCloses.find(x=>x.date===date);
+  if(rows.length||manual)out.push({date:date,rows:rows,summary:manual&&manual.summary?manual.summary:dayCloseSummary(rows,date),
+   manual:manual||null,operator:manual?manual.operator:"",variance:manual?manual.variance:null,bank:manual?manual.bank:null})}
+ return out}
 /* v1.0.98 one session = ONE record + ONE receipt number. Root cause of
    duplicates: every order in a session wrote its own history row and
    its own receipt number, and checkout + clear + cloud-sync each
@@ -4045,6 +4064,7 @@ function mergeClearedPair(a,b){
    m[k]=round2((Number(base[k])||0)+(Number(other[k])||0))})}
  if(!m.payMethod&&other.payMethod)m.payMethod=other.payMethod;
  if((!m.payments||!m.payments.length)&&other.payments)m.payments=other.payments;
+ m.businessDate=[base.businessDate,other.businessDate,localYmd(clearedBusinessAt(base)),localYmd(clearedBusinessAt(other))].filter(Boolean).sort()[0];
  m.key=clearedSessionKey(m.sessionNo,m.table,m.clearedAt);
  return m}
 function dedupeClearedList(list){
@@ -4087,7 +4107,7 @@ function snapshotClearedSession(orders,clearedAt){
  const tc=taxCalc(subtotal-(combo.discount||0)-manualDisc-memberDisc-redeemAmt,rates.rate,rates.svcRate);
  const payments=(orders.find(o=>o.payments&&o.payments.length)||{}).payments;
  const payable=(orders.find(o=>o.payable!==undefined)||{}).payable;
- return{key:clearedSessionKey(no,first.table,at),sessionNo:no,table:first.table||"",status:"cleared",
+ return{key:clearedSessionKey(no,first.table,at),businessDate:localYmd(clearedBusinessAt({payments:payments,createdAt:Math.min.apply(null,orders.map(o=>o.createdAt||at)),clearedAt:at})),sessionNo:no,table:first.table||"",status:"cleared",
   clearedAt:at,createdAt:Math.min.apply(null,orders.map(o=>o.createdAt||at)),
   payMethod:(orders.map(o=>o.payMethod).find(m=>PAY_METHODS.includes(m))||payMethodOf(first.table)||""),
   oids:orders.map(o=>o.oid),receiptNo:sessionReceiptNoOf(orders),receiptNos:[sessionReceiptNoOf(orders)],notes:orders.map(o=>o.note||"").filter(Boolean),
@@ -4168,11 +4188,11 @@ function setDayCloseField(field,value,date){
  if(field==="operator")cfg.operator=String(value||"").slice(0,40);
  else cfg[field]=(value===""||value===null)?"":round2(Math.max(0,Number(value)||0));
  saveDayCloseInputs();if(curTab==="counter")renderCounter();return cfg[field]}
-function dayCloseSummary(rows){
+function dayCloseSummary(rows,dateKey){
  rows=dedupeClearedList(rows||[]);
  const gross=round2(rows.reduce((a,r)=>a+(r.subtotal===undefined?Math.max(0,(r.total||0)+(r.discount||0)-(r.svc||0)-(r.tax||0)):(r.subtotal||0)),0));
  const discount=round2(rows.reduce((a,r)=>a+(r.discount||0)+(r.manualDiscount||0)+(r.memberDiscount||0)+(r.redeemAmount||0),0));
- const todayKey=localYmd(Date.now());
+ const todayKey=dateKey||localYmd(Date.now());
  const refundOps=typeof posOps!=="undefined"?posOps.refunds.filter(v=>localYmd(v.at)===todayKey):[];
  const voidOps=typeof posOps!=="undefined"?posOps.voids.filter(v=>localYmd(v.at)===todayKey):[];
  const refunds=round2(rows.reduce((a,r)=>a+(Number(r.refund)||0),0)+refundOps.reduce((a,v)=>a+v.amount,0));
@@ -4278,9 +4298,11 @@ ${posReportsHtml(rows)}<div class="closeSec">6️⃣ ${T("关店结账","Close t
 ${closed?`<button class="counterBtn" onclick="printDayCloseZ('${escAttr(today)}')">🖨️ ${T("重打今天 Z 单","Reprint Today's Z","Cetak Semula Z Hari Ini","Z மீண்டும் அச்சிடு")}</button>`:""}
 <div style="font-size:11px;color:#64748b;font-weight:700;margin-top:8px">${T("关店后单号从 0001 重新开始，明天干净开店；今天记录锁好保存，下面和过去日子都看得到。","After closing, numbers restart at 0001 for a clean new day; today's record is locked and saved below.","Selepas tutup, nombor mula semula 0001; rekod hari ini disimpan.","")}</div>
 </div>`;
- const past=dayCloses.slice().sort((a,b)=>b.date.localeCompare(a.date));
- if(past.length)h+=`<div class="panelCard"><div style="font-size:14px;font-weight:900;color:#059669">🗂️ ${T("过去关店记录","Past Day Closes","Rekod Tutup Lepas","கடந்த பதிவுகள்")}</div>`+
-  past.map(x=>`<div class="closeRow"><span>${esc(x.date)} · ${x.summary?x.summary.tables:0} ${T("桌","table(s)","meja","மேசை")}${x.operator?" · "+esc(x.operator):""}<small>${T("现金差额","Cash variance","Perbezaan tunai","")} ${x.variance===null||x.variance===undefined?"—":rm(x.variance)} · ${T("存银行","Bank","Bank","")} ${x.bank===null||x.bank===undefined?"—":rm(x.bank)}</small></span><span><b>${rm(x.summary?x.summary.total:0)}</b> <button class="smallBtn" onclick="printDayCloseZ('${escAttr(x.date)}')">🖨️ Z</button></span></div>`).join("")+"</div>";
+ const past=dailyCloseRecords(7);
+ h+=`<div class="panelCard"><div style="font-size:14px;font-weight:900;color:#059669">🗂️ ${T("每日结账记录（保留7天）","Daily Closing Records (7 days)","Rekod Tutup Harian (7 hari)","தினசரி பதிவு")}</div>`+
+  (past.length?past.map(x=>{const sm=x.summary||{},pt=sm.payTotals||{};
+   return `<div class="closeRow"><span>${esc(x.date)} · ${sm.tables||0} ${T("桌","table(s)","meja","மேசை")}${x.operator?" · "+esc(x.operator):""}<small>${T("现金","Cash","Tunai","")} ${rm(pt.cash)} · ${T("刷卡","Card","Kad","")} ${rm(pt.card)} · ${T("电子钱包","E-Wallet","E-Dompet","")} ${rm(pt.ewallet)} · DuitNow ${rm(pt.duitnow)} · TnG ${rm(pt.tng)} · Maybank ${rm(pt.maybank)}${x.manual?" · "+T("已关店","Closed","Ditutup",""):""}</small></span><span><b>${rm(sm.total||0)}</b>${x.manual?` <button class="smallBtn" onclick="printDayCloseZ('${escAttr(x.date)}')">🖨️ Z</button>`:""}</span></div>`}).join("")
+   :`<div style="font-size:12px;color:#64748b;font-weight:700;padding:6px 0">${T("这7天还没有结账记录","No closing records in the last 7 days","Tiada rekod 7 hari ini","")}</div>`)+"</div>";
  return h}
 function zReportLines(rec){
  const s=rec.summary||{},L=[];
@@ -4334,7 +4356,7 @@ function closeDayConfirm(){
  if(isGuestMode())return false;
  deriveClearedSessionsFromHistory();
  const today=localYmd(Date.now());
- const rows=clearedSessions.filter(r=>localYmd(r.clearedAt)===today);
+ const rows=clearedSessions.filter(r=>clearedDayKey(r)===today);
  const cfg=dayCloseCfg(today),c=dayCloseCalc(rows,cfg),s=c.summary;
  if(s.payCounts.unpaid>0){
   toast(T("还有 ","","Masih ada ","")+s.payCounts.unpaid+T(" 桌没记付款方式，先在上面记好才可以关店"," table(s) with no payment method — assign above before closing"," meja tiada cara bayaran — tetapkan dahulu",""));
@@ -4380,7 +4402,7 @@ function renderSettlementList(){
  if(isGuestMode()){el.innerHTML="";return}
  deriveClearedSessionsFromHistory();
  const today=localYmd(Date.now());
- const rows=dedupeClearedList(clearedSessions.filter(r=>localYmd(r.clearedAt)===today));
+ const rows=clearedRowsForDate(today);
  /* v1.0.98 关店对账 = totals / reconciliation / Z only. The order
     and receipt list lives in ONE place: 订单记录. */
  el.innerHTML=dayCloseHtml(rows,today)+
@@ -6178,7 +6200,7 @@ window.__printerEvent=function(json){let e={};try{e=JSON.parse(json)}catch(x){}
   printerStatus="⚠️ "+e.msg;toast("⚠️ "+e.msg);printerRefresh();return}};
 
 /* forced update */
-const APP_VERSION='1.0.136';let updUrl=null,updBusy=false;
+const APP_VERSION='1.0.137';let updUrl=null,updBusy=false;
 function verCmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
 async function checkUpdate(manual){
 /* v1.0.103: QR guests must NEVER see an update/download prompt.
